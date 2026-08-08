@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="300px" height="60px" viewBox="0 0 300 60" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="p-dot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00ffaa"/>
+      <stop offset="35%" stop-color="#ffcc2a"/>
+      <stop offset="65%" stop-color="#ff4b4b"/>
+      <stop offset="100%" stop-color="#26f2d5"/>
+    </linearGradient>
+  </defs>
+  <text x="6" y="43" font-family="DIN, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="42" font-weight="700" letter-spacing="-2" fill="#f6f4f2">Pramath</text>
+  <polygon points="185,13 189,2 207,2 203,13" fill="url(#p-dot)"/>
+</svg>

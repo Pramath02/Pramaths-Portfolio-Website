@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "skills": {
+    "manus-api": {
+      "source": "open.manus.ai",
+      "sourceUrl": "https://open.manus.ai/docs",
+      "sourceType": "well-known",
+      "computedHash": "5e5dd7f480c8663b972277a0304faa80969419c90a81a4a7400f9b64cc5f6242",
+      "wellKnownDigest": "sha256:83089b1cf76592a0298c17be3f0566f20e9a90fb5374d3c73c60e73f2e253a9d"
+    }
+  }
+}

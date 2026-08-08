@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="darkreader-lock">
+  <link rel="icon" href="assets/images/favicon.svg">
+  <title>Experience | Pramath Srivastava</title>
+  <meta name="description" content="Pramath Srivastava — SDE at CodeFrontier. Coder, hustler & travelling enthusiast building apps and the web.">
+  <meta property="og:title" content="Experience | Pramath Srivastava">
+  <meta property="og:url" content="/experience">
+  <meta property="og:description" content="Professional experience, education, leadership positions, certifications, and achievements of Pramath Srivastava.">
+  <meta name="twitter:title" content="Experience | Pramath Srivastava">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:description" content="Professional experience, education, leadership positions, certifications, and achievements of Pramath Srivastava.">
+  <link href="assets/css/styles.css" rel="stylesheet">
+  <style>
+    #achievements-grid { display: flex; flex-direction: column; gap: 2rem; margin-bottom: 2rem; }
+    .ach-card { position: relative; border-radius: 16px; padding: 2rem 2.5rem; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); display: flex; justify-content: space-between; align-items: center; gap: 2rem; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); transition: all 0.4s ease; }
+    .ach-card::before { content: ''; position: absolute; inset: 0; border-radius: 16px; padding: 2px; background: var(--ach-gradient); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0.7; transition: opacity 0.4s ease; }
+    .ach-card:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 20px 60px var(--ach-glow); }
+    .ach-card:hover::before { opacity: 1; }
+    .ach-left { flex: 1; }
+    .ach-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; background: rgba(255,255,255,0.05); color: var(--ach-accent); margin-bottom: 1rem; }
+    .ach-title { font-size: 1.4rem; font-weight: 700; margin: 0 0 0.6rem; color: var(--ach-accent); line-height: 1.3; }
+    .ach-desc { font-size: 0.95rem; opacity: 0.75; line-height: 1.6; margin: 0; }
+    .ach-right { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; min-width: 100px; }
+    .ach-icon { font-size: 3rem; filter: drop-shadow(0 0 15px var(--ach-glow)); animation: achFloat 3s ease-in-out infinite; }
+    .ach-year { font-size: 0.8rem; opacity: 0.5; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; }
+    .ach-stat { font-size: 1.8rem; font-weight: 800; color: var(--ach-accent); line-height: 1; }
+    .ach-stat-label { font-size: 0.7rem; opacity: 0.5; text-transform: uppercase; letter-spacing: 0.1em; }
+    @keyframes achFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @media (max-width: 700px) { .ach-card { flex-direction: column; align-items: flex-start; text-align: left; } .ach-right { flex-direction: row; min-width: unset; } .ach-icon { font-size: 2rem; } .ach-title { font-size: 1.2rem; } }
+  </style>
+</head>
+<script>
+  window.paths = {
+    demos: '/documentation-demos',
+    'easings': '/assets/json/easings.json',
+    'github-sponsors': '/sponsors/github-sponsors',
+    'platinum-sponsors': '/sponsors/platinum-sponsors',
+    'gold-sponsors': '/sponsors/gold-sponsors',
+    'silver-sponsors': '/sponsors/silver-sponsors',
+  };
+</script>
+<body data-template="learn">
+  <div class="page">
+    <header id="site-header" class="layout-container text-ui ui-overlay">
+  <div id="site-header-content">
+    <h1 class="heading-logo header-logo">
+      <a href="index.html">
+        <img src="assets/images/pramath-logo.svg" alt="Pramath Srivastava" width="300" height="60" />
+        <span>Pramath Srivastava</span>
+      </a>
+</h1>
+    <nav id="site-menu">
+      <ul>
+        <li><a class="main-nav-link docs-link" data-id="docs" href="projects.html" title="Projects"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g id="sidebar" fill="none" fill-rule="evenodd">
+    <path id="rectangle" fill="#FFFFFF" fill-rule="nonzero" d="M16.167 6.125H7.833A3.375 3.375 0 0 0 4.458 9.5v5a3.375 3.375 0 0 0 3.375 3.375h8.334a3.375 3.375 0 0 0 3.375-3.375v-5a3.375 3.375 0 0 0-3.375-3.375zm-8.334 1.75h8.334c.897 0 1.625.728 1.625 1.625v5c0 .897-.728 1.625-1.625 1.625H7.833A1.625 1.625 0 0 1 6.208 14.5v-5c0-.897.728-1.625 1.625-1.625z"/>
+    <polyline id="Path-42" stroke="#FFFFFF" stroke-width="1.75" points="9.5 7.75 9.5 12 9.5 16.25" data-points="13.5 8.75 10.5 12 13.5 15.25"/>
+  </g>
+</svg>
+<span>Projects</span></a></li>
+        <li><a class="main-nav-link" href="skills.html" title="Skills"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="icon"><path fill="none" stroke="currentColor" stroke-width="1.75" d="M4.5,17 C14.5967876,17 8.37571813,7 19.5,7"/></svg><span>Skills</span></a></li>
+        <li><a class="main-nav-link is-active" href="experience.html" title="Experience"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" class="icon">
+  <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="18" cy="6" r="2"/>
+    <path d="M3 20 L8 10 L11 14 L16 6 L22 20"/>
+    <path d="M3 20 L22 20"/>
+  </g>
+</svg><span>Experience</span></a></li>
+        <li><a class="main-nav-link nav-link-retractable" href="https://github.com/Pramath02" target="_blank" title="GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <path fill="currentColor" d="M12.007 4C7.579 4 4 7.606 4 12.066a8.06 8.06 0 0 0 5.475 7.652c.397.08.543-.173.543-.387 0-.187-.013-.828-.013-1.496-2.227.481-2.691-.961-2.691-.961-.358-.935-.888-1.175-.888-1.175-.73-.495.053-.495.053-.495.808.054 1.233.828 1.233.828.715 1.229 1.869.882 2.333.668.066-.52.278-.881.504-1.082-1.777-.187-3.646-.881-3.646-3.98 0-.88.318-1.602.822-2.163-.08-.2-.358-1.028.08-2.136 0 0 .676-.214 2.2.828a7.698 7.698 0 0 1 2.002-.268 7.7 7.7 0 0 1 2.001.268c1.525-1.042 2.2-.828 2.2-.828.438 1.108.16 1.936.08 2.136.517.561.822 1.282.822 2.164 0 3.098-1.869 3.779-3.659 3.98.292.253.544.734.544 1.495 0 1.082-.013 1.95-.013 2.217 0 .214.146.467.543.387A8.06 8.06 0 0 0 20 12.066C20.013 7.606 16.42 4 12.007 4z"/>
+  </g>
+</svg>
+<span>GitHub</span></a></li>
+        <li><a class="main-nav-link nav-link-retractable" href="mailto:pramath49babaji@gmail.com" title="Contact"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <rect width="18" height="12" x="3" y="6" rx="2" stroke="currentColor" stroke-width="1.75" fill="none"/>
+    <polyline points="4.5 7.5 12 13 19.5 7.5" stroke="currentColor" stroke-width="1.75" fill="none"/>
+  </g>
+</svg>
+<span>Contact</span></a></li>
+        <li>
+          <a href="mailto:pramath49babaji@gmail.com" class="main-nav-link sponsor-button" title="Get in touch">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <path fill="currentColor" fill-rule="nonzero" d="M12 18.445a.778.778 0 0 1-.34-.078C11.39 18.235 5 15.077 5 9.889a3.889 3.889 0 0 1 6.638-2.75L12 7.5l.362-.361A3.889 3.889 0 0 1 19 9.889c0 5.17-6.387 8.344-6.66 8.478a.778.778 0 0 1-.34.078z"/>
+  </g>
+</svg>
+            <span>Hire me</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <button id="toggle-site-menu" class="ui-input trigger-pane" title="Toggle site menu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g id="menu" fill="none" fill-rule="evenodd">
+    <rect id="Rectangle" width="16" height="1.75" x="4" y="8" fill="currentColor"/>
+    <rect id="Rectangle-Copy" width="16" height="1.75" x="4" y="14" fill="currentColor"/>
+  </g>
+</svg>
+</button>
+  </div>
+  </header>
+<main id="learn" class="layout-container">
+  <section id="learn-animejs">
+    <section class="home-section text-layout">
+      <div class="home-section-content">
+        <div id="learn-header" class="home-section-centered">
+          <div class="learn-header-text">
+            <h2 class="text-xxxl"><span class="line">Building </span><br><span class="word-jaw">experience</span> <span class="word-websites">one project at a time</span></h2>
+            <p class="text-l">From professional software engineering to leadership roles, certifications to national-level achievements — a journey of continuous growth and learning.</p>
+            <p>Driven by curiosity, empowered by collaboration, and committed to making an impact.</p>
+          </div>
+          <div class="learn-email-signup">
+            <h3 style="margin-bottom: 2rem; font-size: 1.5rem; border-bottom: 2px solid rgba(0,255,170,0.3); padding-bottom: 1rem;">
+              Professional Experience
+            </h3>
+            <div style="margin-bottom: 2.5rem;">
+              <h4 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: #00ffaa;">Associate Software Engineer — CodeFrontier Software Private Limited</h4>
+              <p style="font-size: 0.95rem; opacity: 0.8; margin-bottom: 0.25rem;">Engineering full-stack products, data platforms, and AI-assisted workflows</p>
+              <p style="font-size: 0.9rem; opacity: 0.6;">Present</p>
+            </div>
+
+            <h3 style="margin-bottom: 2rem; font-size: 1.5rem; border-bottom: 2px solid rgba(0,255,170,0.3); padding-bottom: 1rem;">
+              Education
+            </h3>
+            <div style="margin-bottom: 2.5rem;">
+              <h4 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: #00ffaa;">NITTE Meenakshi Institute of Technology</h4>
+              <p style="font-size: 0.95rem; opacity: 0.8; margin-bottom: 0.25rem;">Bachelor of Science in Information Science & Engineering</p>
+              <p style="font-size: 0.9rem; opacity: 0.6;">2025 • CGPA: 8.49</p>
+            </div>
+            <div style="margin-bottom: 2.5rem;">
+              <h4 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: #ffcc2a;">Oxford Public School</h4>
+              <p style="font-size: 0.95rem; opacity: 0.8; margin-bottom: 0.25rem;">Higher Secondary Education</p>
+              <p style="font-size: 0.9rem; opacity: 0.6;">2021 • 80.2%</p>
+            </div>
+            <div style="margin-bottom: 3rem;">
+              <h4 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: #ff4b4b;">St. Joseph's School</h4>
+              <p style="font-size: 0.95rem; opacity: 0.8; margin-bottom: 0.25rem;">Secondary Education</p>
+              <p style="font-size: 0.9rem; opacity: 0.6;">2019 • 92%</p>
+            </div>
+
+            <h3 style="margin-bottom: 2rem; font-size: 1.5rem; border-bottom: 2px solid rgba(38,242,213,0.3); padding-bottom: 1rem;">
+              Leadership & Positions
+            </h3>
+            <div style="margin-bottom: 2.5rem;">
+              <h4 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: #26f2d5;">Head of Design — Enigma</h4>
+              <p style="font-size: 0.95rem; opacity: 0.8; margin-bottom: 0.25rem;">Leading design initiatives and visual identity</p>
+              <p style="font-size: 0.9rem; opacity: 0.6;">June 2022 – Present</p>
+            </div>
+            <div style="margin-bottom: 2.5rem;">
+              <h4 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: #26f2d5;">Core Committee — Anaadyanta</h4>
+              <p style="font-size: 0.95rem; opacity: 0.8; margin-bottom: 0.25rem;">Contributing to event planning and execution</p>
+              <p style="font-size: 0.9rem; opacity: 0.6;">2023 – Present</p>
+            </div>
+            <div style="margin-bottom: 3rem;">
+              <h4 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: #26f2d5;">E-Summit'23 — Participant</h4>
+              <p style="font-size: 0.95rem; opacity: 0.8; margin-bottom: 0.25rem;">Entrepreneurship summit</p>
+              <p style="font-size: 0.9rem; opacity: 0.6;">2023</p>
+            </div>
+
+            <h3 style="margin-bottom: 2rem; font-size: 1.5rem; border-bottom: 2px solid rgba(255,204,42,0.3); padding-bottom: 1rem;">
+              Certifications
+            </h3>
+            <ul style="list-style: none; padding: 0;">
+              <li style="margin-bottom: 1.5rem; padding-left: 1.5rem; border-left: 3px solid #00ffaa;">
+                <strong style="color: #00ffaa;">Responsive Web Design Developer</strong><br>
+                <span style="font-size: 0.9rem; opacity: 0.7;">FreeCodeCamp</span>
+              </li>
+              <li style="margin-bottom: 1.5rem; padding-left: 1.5rem; border-left: 3px solid #ffcc2a;">
+                <strong style="color: #ffcc2a;">Basic C Programming</strong><br>
+                <span style="font-size: 0.9rem; opacity: 0.7;">Great Learning</span>
+              </li>
+              <li style="margin-bottom: 1.5rem; padding-left: 1.5rem; border-left: 3px solid #ff4b4b;">
+                <strong style="color: #ff4b4b;">Canva Social Media Posts</strong><br>
+                <span style="font-size: 0.9rem; opacity: 0.7;">Coursera</span>
+              </li>
+            </ul>
+
+            <h3 style="margin-top: 3rem; margin-bottom: 2rem; font-size: 1.5rem; border-bottom: 2px solid rgba(255,75,75,0.3); padding-bottom: 1rem;">
+              Achievements
+            </h3>
+            <div id="achievements-grid">
+
+              <!-- IIT Bombay NEC -->
+              <div class="ach-card" style="--ach-gradient: linear-gradient(135deg, #00ffaa, #00ccff); --ach-glow: rgba(0,255,170,0.15); --ach-accent: #00ffaa;">
+                <div class="ach-left">
+                  <div class="ach-badge">🏆 National Competition</div>
+                  <h4 class="ach-title">IIT Bombay New Energy Challenge</h4>
+                  <p class="ach-desc">Competed against teams from across India in IIT Bombay's flagship energy innovation hackathon — securing <strong>Top 5 nationally</strong>.</p>
+                </div>
+                <div class="ach-right">
+                  <div class="ach-icon">🏆</div>
+                  <div style="text-align:center;">
+                    <div class="ach-stat">AIR 4</div>
+                    <div class="ach-stat-label">All India Rank</div>
+                  </div>
+                  <div class="ach-year">2023</div>
+                </div>
+              </div>
+
+              <!-- RVCE Business Marathon -->
+              <div class="ach-card" style="--ach-gradient: linear-gradient(135deg, #ffcc2a, #ff4b4b); --ach-glow: rgba(255,204,42,0.15); --ach-accent: #ffcc2a;">
+                <div class="ach-left">
+                  <div class="ach-badge">🥇 Business & Innovation</div>
+                  <h4 class="ach-title">RVCE Business Marathon</h4>
+                  <p class="ach-desc">Won and placed Runner-up twice in RVCE's competitive business marathon — showcasing rapid ideation, pitching, and execution skills.</p>
+                </div>
+                <div class="ach-right">
+                  <div class="ach-icon">🥇</div>
+                  <div style="text-align:center;">
+                    <div class="ach-stat">×3</div>
+                    <div class="ach-stat-label">Podiums</div>
+                  </div>
+                  <div class="ach-year">2023</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+  <footer id="site-footer" class="layout-container" data-color="fg">
+  <div id="site-footer-content">
+    <div class="footer-row">
+      <div class="footer-block footer-block-sponsors">
+        <strong class="links-list-heading">Highlights</strong>
+        <ul class="links-list">
+          <li><a class="sponsor" href="https://github.com/Pramath02" target="_blank" title="IIT Bombay NEC"><span>IIT Bombay NEC — AIR Rank 4</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a></li>
+          <li><a class="sponsor" href="https://github.com/Pramath02" target="_blank" title="RVCE Business Marathon"><span>RVCE Business Marathon — Winner &amp; Runner-up</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a></li>
+        </ul>
+      </div>
+      <div class="footer-block footer-block-links">
+        <div class="footer-block">
+          <strong class="links-list-heading">Site</strong>
+          <ul class="links-list">
+            <li><a href="index.html" title="Home">Home<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a></li>
+            <li><a href="projects.html" title="Projects">Projects<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a></li>
+            <li><a href="skills.html" title="Skills">Skills<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a></li>
+            <li><a href="experience.html" title="Experience">Experience<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a></li>
+          </ul>
+        </div>
+        <div class="footer-block">
+          <strong class="links-list-heading">Socials</strong>
+          <ul class="links-list">
+            <li><a target="_blank" href="https://github.com/Pramath02">GitHub<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a></li>
+            <li><a target="_blank" href="mailto:pramath49babaji@gmail.com">Email<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a></li>
+            <li><a target="_blank" href="tel:+917905326280">Phone<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a></li>
+            <li><a target="_blank" href="https://maps.google.com/?q=Bengaluru,India">Bengaluru, India<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-row">
+      <div class="footer-block footer-logo-block">
+        <div class="heading-logo footer-logo">
+          <a href="index.html">
+            <img src="assets/images/pramath-logo.svg" alt="Pramath Srivastava" width="300" height="60" />
+            <span>Pramath Srivastava</span>
+          </a>
+        </div>
+        <div class="footer-copyright">
+          &copy; 2026 <a href="mailto:pramath49babaji@gmail.com">Pramath Srivastava</a>
+        </div>
+      </div>
+      <div class="footer-block">
+        <strong class="links-list-heading">Get in touch</strong>
+        <p class="text-xxs">Have a project in mind or a role to fill? Let&rsquo;s talk.</p>
+        <a class="ui-button ui-input" href="mailto:pramath49babaji@gmail.com">Say hello<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+</main>
+  </div>
+<script src="assets/js/scripts.js"></script></body>
+</html>

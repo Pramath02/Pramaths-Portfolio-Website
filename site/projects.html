@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="darkreader-lock">
+  <link rel="icon" href="assets/images/favicon.svg">
+  <title>Projects | Pramath Srivastava</title>
+  <meta name="description" content="Pramath Srivastava — SDE at CodeFrontier. Coder, hustler & travelling enthusiast building apps and the web.">
+  <meta property="og:title" content="Projects | Pramath Srivastava">
+  <meta property="og:url" content="/projects">
+  <meta property="og:description" content="Pramath Srivastava — SDE at CodeFrontier. Coder, hustler & travelling enthusiast building apps and the web.">
+  <meta name="twitter:title" content="Projects | Pramath Srivastava">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:description" content="Pramath Srivastava — SDE at CodeFrontier. Coder, hustler & travelling enthusiast building apps and the web.">
+  <link href="assets/css/styles.css" rel="stylesheet">
+  <style>
+    /* Projects page — static layout, no docs/demos machinery */
+    body[data-template="projects"] #docs-info { opacity: 1; }
+    body[data-template="projects"] #docs-demos-container,
+    body[data-template="projects"] #docs-demos-scroll-container { display: none; }
+    @media (min-width: 1200px) {
+      body[data-template="projects"] #docs-info { width: calc(100% - var(--docs-sidebar-width)); }
+    }
+  </style>
+</head>
+<script>
+  window.paths = {
+    demos: '/documentation-demos',
+    'easings': '/assets/json/easings.json',
+    'github-sponsors': '/sponsors/github-sponsors',
+    'platinum-sponsors': '/sponsors/platinum-sponsors',
+    'gold-sponsors': '/sponsors/gold-sponsors',
+    'silver-sponsors': '/sponsors/silver-sponsors',
+  };
+</script>
+<body data-template="projects">
+  <div class="page">
+    <header id="site-header" class="layout-container text-ui ui-overlay">
+  <div id="site-header-content">
+    <h1 class="heading-logo header-logo">
+      <a href="index.html">
+        <img src="assets/images/pramath-logo.svg" alt="Pramath Srivastava" width="300" height="60" />
+        <span>Pramath Srivastava</span>
+      </a>
+</h1>
+    <nav id="site-menu">
+      <ul>
+        <li><a class="main-nav-link is-active" href="projects.html" title="Projects"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g id="sidebar" fill="none" fill-rule="evenodd">
+    <path id="rectangle" fill="#FFFFFF" fill-rule="nonzero" d="M16.167 6.125H7.833A3.375 3.375 0 0 0 4.458 9.5v5a3.375 3.375 0 0 0 3.375 3.375h8.334a3.375 3.375 0 0 0 3.375-3.375v-5a3.375 3.375 0 0 0-3.375-3.375zm-8.334 1.75h8.334c.897 0 1.625.728 1.625 1.625v5c0 .897-.728 1.625-1.625 1.625H7.833A1.625 1.625 0 0 1 6.208 14.5v-5c0-.897.728-1.625 1.625-1.625z"/>
+    <polyline id="Path-42" stroke="#FFFFFF" stroke-width="1.75" points="9.5 7.75 9.5 12 9.5 16.25" data-points="13.5 8.75 10.5 12 13.5 15.25"/>
+  </g>
+</svg>
+<span>Projects</span></a></li>
+        <li><a class="main-nav-link" href="skills.html" title="Skills"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="icon"><path fill="none" stroke="currentColor" stroke-width="1.75" d="M4.5,17 C14.5967876,17 8.37571813,7 19.5,7"/></svg><span>Skills</span></a></li>
+        <li><a class="main-nav-link" href="experience.html" title="Experience"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" class="icon">
+  <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="6" r="2"/><path d="M3 20 L8 10 L11 14 L16 6 L22 20"/><path d="M3 20 L22 20"/>,6.125 L7.83333333,6.125 C5.9693723,6.125 4.45833333,7.63603897 4.45833333,9.5 L4.45833333,14.5 C4.45833333,16.363961 5.9693723,17.875 7.83333333,17.875 L16.1666667,17.875 C18.0306277,17.875 19.5416667,16.363961 19.5416667,14.5 L19.5416667,9.5 C19.5416667,7.63603897 18.0306277,6.125 16.1666667,6.125 Z M7.83333333,7.875 L16.1666667,7.875 C17.0641294,7.875 17.7916667,8.60253728 17.7916667,9.5 L17.7916667,14.5 C17.7916667,15.3974627 17.0641294,16.125 16.1666667,16.125 L7.83333333,16.125 C6.93587061,16.125 6.20833333,15.3974627 6.20833333,14.5 L6.20833333,9.5 C6.20833333,8.60253728 6.93587061,7.875 7.83333333,7.875 Z"/><path fill="currentColor" fill-rule="evenodd" d="M10,10.0706309 L10,13.9294941 C10,14.2445758 10.2554242,14.5 10.5705059,14.5 C10.6590742,14.5 10.7464261,14.479379 10.8256439,14.4397701 L14.6845071,12.5103385 C14.9663248,12.3694297 15.0805539,12.0267421 14.9396451,11.7449245 C14.8844409,11.634516 14.7949156,11.5449908 14.6845071,11.4897865 L10.8256439,9.56035488 C10.5438263,9.41944606 10.2011387,9.53367523 10.0602299,9.81549288 C10.033824,9.86830478 10.0158571,9.92473182 10.0068132,9.9827243 L10,10.0706309 Z"/></g>
+</svg><span>Experience</span></a></li>
+        <li><a class="main-nav-link nav-link-retractable" href="https://github.com/Pramath02" target="_blank" title="GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <path fill="currentColor" d="M12.007 4C7.579 4 4 7.606 4 12.066a8.06 8.06 0 0 0 5.475 7.652c.397.08.543-.173.543-.387 0-.187-.013-.828-.013-1.496-2.227.481-2.691-.961-2.691-.961-.358-.935-.888-1.175-.888-1.175-.73-.495.053-.495.053-.495.808.054 1.233.828 1.233.828.715 1.229 1.869.882 2.333.668.066-.52.278-.881.504-1.082-1.777-.187-3.646-.881-3.646-3.98 0-.88.318-1.602.822-2.163-.08-.2-.358-1.028.08-2.136 0 0 .676-.214 2.2.828a7.698 7.698 0 0 1 2.002-.268 7.7 7.7 0 0 1 2.001.268c1.525-1.042 2.2-.828 2.2-.828.438 1.108.16 1.936.08 2.136.517.561.822 1.282.822 2.164 0 3.098-1.869 3.779-3.659 3.98.292.253.544.734.544 1.495 0 1.082-.013 1.95-.013 2.217 0 .214.146.467.543.387A8.06 8.06 0 0 0 20 12.066C20.013 7.606 16.42 4 12.007 4z"/>
+  </g>
+</svg>
+<span>GitHub</span></a></li>
+        <li><a class="main-nav-link nav-link-retractable" href="mailto:pramath49babaji@gmail.com" title="Contact"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <rect width="18" height="12" x="3" y="6" rx="2" stroke="currentColor" stroke-width="1.75" fill="none"/>
+    <polyline points="4.5 7.5 12 13 19.5 7.5" stroke="currentColor" stroke-width="1.75" fill="none"/>
+  </g>
+</svg>
+<span>Contact</span></a></li>
+        <li>
+          <a href="mailto:pramath49babaji@gmail.com" class="main-nav-link sponsor-button" title="Get in touch">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <path fill="currentColor" fill-rule="nonzero" d="M12 18.445a.778.778 0 0 1-.34-.078C11.39 18.235 5 15.077 5 9.889a3.889 3.889 0 0 1 6.638-2.75L12 7.5l.362-.361A3.889 3.889 0 0 1 19 9.889c0 5.17-6.387 8.344-6.66 8.478a.778.778 0 0 1-.34.078z"/>
+  </g>
+</svg>
+            <span>Hire me</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <button id="toggle-site-menu" class="ui-input trigger-pane" title="Toggle site menu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g id="menu" fill="none" fill-rule="evenodd">
+    <rect id="Rectangle" width="16" height="1.75" x="4" y="8" fill="currentColor"/>
+    <rect id="Rectangle-Copy" width="16" height="1.75" x="4" y="14" fill="currentColor"/>
+  </g>
+</svg>
+</button>
+  </div>
+  </header>
+
+<div id="docs-nav">
+  <div id="docs-nav-menu" class="ui-group text-ui">
+    <button id="toggle-sidebar" class="ui-input" title="Toggle sidebar"></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g id="sidebar" fill="none" fill-rule="evenodd">
+    <path id="rectangle" fill="#FFFFFF" fill-rule="nonzero" d="M16.167 6.125H7.833A3.375 3.375 0 0 0 4.458 9.5v5a3.375 3.375 0 0 0 3.375 3.375h8.334a3.375 3.375 0 0 0 3.375-3.375v-5a3.375 3.375 0 0 0-3.375-3.375zm-8.334 1.75h8.334c.897 0 1.625.728 1.625 1.625v5c0 .897-.728 1.625-1.625 1.625H7.833A1.625 1.625 0 0 1 6.208 14.5v-5c0-.897.728-1.625 1.625-1.625z"/>
+    <polyline id="Path-42" stroke="#FFFFFF" stroke-width="1.75" points="9.5 7.75 9.5 12 9.5 16.25" data-points="13.5 8.75 10.5 12 13.5 15.25"/>
+  </g>
+</svg>
+<span>Projects</button>
+    <div id="search-nav" class="ui-group">
+      <button id="toggle-search" class="ui-input" title="Search (⌘ + K)" disabled><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g id="search" fill="none" fill-rule="evenodd">
+    <path id="Shape" fill="#FFFFFF" fill-rule="nonzero" d="M12.5 5.625a5.875 5.875 0 1 1-3.489 10.602l-3.582 3.58-1.237-1.236 3.58-3.582A5.875 5.875 0 0 1 12.5 5.625zm0 1.75a4.125 4.125 0 0 0-3.336 6.551l.903.905A4.125 4.125 0 1 0 12.5 7.375z"/>
+  </g>
+</svg>
+<span>Search</span></button>
+      <div id="prev-next" class="ui-group">
+        <button id="prev-demo" class="ui-input" title="Previous demo" disabled><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g id="arrow-up" fill="none" fill-rule="evenodd">
+    <polygon id="Path" fill="#FFFFFF" fill-rule="nonzero" points="12 6.763 17.237 12 16 13.237 12.875 10.112 12.875 18 11.125 18 11.125 10.112 8 13.237 6.763 12"/>
+  </g>
+</svg>
+</button>
+        <button id="next-demo" class="ui-input" title="Next demo" disabled><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="12 18 17.237 12.763 16 11.525 12.875 14.651 12.875 6.763 11.125 6.763 11.125 14.651 8 11.525 6.763 12.763"/>
+  </g>
+</svg>
+</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main id="docs" class="layout-container ui-overlay">
+
+<!-- SIDEBAR -->
+
+  <aside id="docs-sidebar" class="sidebar">
+    <nav class="sidebar-nav text-ui">
+    <ul class="docs-nav-item is-active">
+          <li class="docs-nav-item is-active" data-color="0">
+      <a class="docs-link" title="All Projects" href="projects.html" data-id="docs">
+        All Projects                              </a>
+                </li>
+          <li class="docs-nav-item" data-color="1">
+      <a class="docs-link" title="iMusic" href="projects.html#imusic" data-id="imusic">
+        iMusic                              </a>
+                  <ul class="docs-nav-item">
+          <li class="docs-nav-item" data-color="1">
+      <a class="docs-link" title="Tech Stack" href="projects.html#imusic" data-id="imusic-tech">
+        Tech Stack                              </a>
+                </li>
+          <li class="docs-nav-item" data-color="1">
+      <a class="docs-link" title="Features" href="projects.html#imusic" data-id="imusic-features">
+        Features                              </a>
+                </li>
+  </ul>
+          </li>
+          <li class="docs-nav-item" data-color="2">
+      <a class="docs-link" title="Portfolio Website" href="projects.html#portfolio" data-id="portfolio">
+        Portfolio Website                              </a>
+                  <ul class="docs-nav-item">
+          <li class="docs-nav-item" data-color="2">
+      <a class="docs-link" title="Design System" href="projects.html#portfolio" data-id="portfolio-design">
+        Design System                              </a>
+                </li>
+          <li class="docs-nav-item" data-color="2">
+      <a class="docs-link" title="React Components" href="projects.html#portfolio" data-id="portfolio-react">
+        React Components                              </a>
+                </li>
+  </ul>
+          </li>
+          <li class="docs-nav-item" data-color="3">
+      <a class="docs-link" title="Depression Detector" href="projects.html#depression-detector" data-id="depression-detector">
+        Depression Detector                              </a>
+                  <ul class="docs-nav-item">
+          <li class="docs-nav-item" data-color="3">
+      <a class="docs-link" title="Machine Learning" href="projects.html#depression-detector" data-id="depression-ml">
+        Machine Learning                              </a>
+                </li>
+          <li class="docs-nav-item" data-color="3">
+      <a class="docs-link" title="Data Analysis" href="projects.html#depression-detector" data-id="depression-data">
+        Data Analysis                              </a>
+                </li>
+  </ul>
+          </li>
+  </ul>
+    </nav>
+  </aside>
+
+<!-- !SIDEBAR -->
+
+<!-- INFOS -->
+
+  <article id="docs-info">
+
+
+    <div class="docs-info is-active" data-color="0" data-id="docs">
+
+      <div class="docs-info-content text-layout">
+                <h1 data-color="0">
+          <a title="Projects" href="projects.html">
+            Projects                                              </a>
+        </h1>
+        <p>A collection of projects built with passion, exploring animation, design, machine learning, and mobile development.</p>
+
+<h2 id="imusic" class="heading-anchor"><a href="projects.html#imusic">iMusic — Android Music Streaming App</a></h2>
+<p><strong>Year:</strong> 2022 | <strong>Tech Stack:</strong> Java, XML, Android Studio, Firebase</p>
+<p>A feature-rich music streaming application for Android built from scratch. The app implements core music player functionality with a modern UI, user authentication via Firebase, and seamless playlist management. Designed to demonstrate proficiency in Android development, XML layouts, and real-time database integration.</p>
+<p><a class="text-ui" href="https://github.com/Pramath02/iMusicApp" target="_blank" title="View iMusic on GitHub">View on GitHub<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a></p>
+
+<h2 id="portfolio" class="heading-anchor"><a href="projects.html#portfolio">Personal Portfolio Website</a></h2>
+<p><strong>Year:</strong> 2023 | <strong>Tech Stack:</strong> HTML, CSS, JavaScript, React</p>
+<p>An interactive portfolio web application showcasing skills, projects, and experience. Built with React for component-based architecture and state management. Features smooth animations, responsive design, and integrations with GitHub to dynamically display project information. This very site you're exploring now is the evolved version of this original portfolio.</p>
+<p><a class="text-ui" href="https://github.com/Pramath02/Portfolio-Website" target="_blank" title="View Portfolio on GitHub">View on GitHub<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a></p>
+
+<h2 id="depression-detector" class="heading-anchor"><a href="projects.html#depression-detector">Depression Detector — ML Analysis Tool</a></h2>
+<p><strong>Year:</strong> 2024 | <strong>Tech Stack:</strong> Python, Pandas, NumPy, Jupyter Notebook</p>
+<p>A machine learning project analyzing behavioral and textual patterns to identify potential depression indicators. Built with Python data science libraries, it processes structured datasets, performs statistical analysis, and applies classification models. Demonstrates expertise in data preprocessing, feature engineering, and ML model evaluation using Jupyter for exploratory analysis.</p>
+<p><a class="text-ui" href="https://github.com/Pramath02/Depression-Detector-Using-Social-Media" target="_blank" title="View Depression Detector on GitHub">View on GitHub<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a></p>      </div>
+
+                <div class="links-list-heading">
+          <strong class="text-ui">In this section</strong>
+        </div>
+        <ul class="links-list">
+                          <li>
+            <a class="text-ui" title="iMusic" href="projects.html#imusic" data-id="imusic">iMusic<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg>
+</a>
+          </li>
+                          <li>
+            <a class="text-ui" title="Portfolio Website" href="projects.html#portfolio" data-id="portfolio">Portfolio Website<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg>
+</a>
+          </li>
+                          <li>
+            <a class="text-ui" title="Depression Detector" href="projects.html#depression-detector" data-id="depression-detector">Depression Detector<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg>
+</a>
+          </li>
+                </ul>
+                        <div class="links-list-heading prev-next-heading">
+          <strong class="text-ui"></strong>
+          <strong class="text-ui"></strong>
+        </div>
+        <ul class="links-list prev-next-links">
+          <li class="prev-link">
+                      </li>
+          <li class="next-link">
+                      </li>
+        </ul>
+
+        <footer id="site-footer" class="layout-container" data-color="fg">
+  <div id="site-footer-content">
+    <div class="footer-row">
+      <div class="footer-block footer-block-sponsors">
+        <strong class="links-list-heading">Highlights</strong>
+        <ul class="links-list">
+          <li><a class="sponsor" href="https://github.com/Pramath02" target="_blank" title="IIT Bombay NEC"><span>IIT Bombay NEC — AIR Rank 4</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a></li>
+          <li><a class="sponsor" href="https://github.com/Pramath02" target="_blank" title="RVCE Business Marathon"><span>RVCE Business Marathon — Winner &amp; Runner-up</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a></li>
+        </ul>
+      </div>
+      <div class="footer-block footer-block-links">
+        <div class="footer-block">
+          <strong class="links-list-heading">Site</strong>
+          <ul class="links-list">
+            <li><a href="index.html" title="Home">Home<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a></li>
+            <li><a href="projects.html" title="Projects">Projects<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a></li>
+            <li><a href="skills.html" title="Skills">Skills<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a></li>
+            <li><a href="experience.html" title="Experience">Experience<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a></li>
+          </ul>
+        </div>
+        <div class="footer-block">
+          <strong class="links-list-heading">Socials</strong>
+          <ul class="links-list">
+            <li><a target="_blank" href="https://github.com/Pramath02">GitHub<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a></li>
+            <li><a target="_blank" href="mailto:pramath49babaji@gmail.com">Email<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a></li>
+            <li><a target="_blank" href="tel:+917905326280">Phone<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a></li>
+            <li><a target="_blank" href="https://maps.google.com/?q=Bengaluru,India">Bengaluru, India<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-row">
+      <div class="footer-block footer-logo-block">
+        <div class="heading-logo footer-logo">
+          <a href="index.html">
+            <img src="assets/images/pramath-logo.svg" alt="Pramath Srivastava" width="300" height="60" />
+            <span>Pramath Srivastava</span>
+          </a>
+        </div>
+        <div class="footer-copyright">
+          &copy; 2026 <a href="mailto:pramath49babaji@gmail.com">Pramath Srivastava</a>
+        </div>
+      </div>
+      <div class="footer-block">
+        <strong class="links-list-heading">Get in touch</strong>
+        <p class="text-xxs">Have a project in mind or a role to fill? Let&rsquo;s talk.</p>
+        <a class="ui-button ui-input" href="mailto:pramath49babaji@gmail.com">Say hello<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+    </div>
+
+  </article>
+
+<!-- !INFOS -->
+
+</main>
+
+<!-- SEARCH -->
+
+<div id="docs-search-container" class="ui-overlay">
+  <div id="docs-search-modal">
+    <div id="docs-search">
+      <div id="docs-search-bar" class="text-l">
+        <input id="docs-search-input" class="ui-input" placeholder="Search documentation..." spellcheck="false" value="" />
+        <button id="docs-close-search" class="ui-input" disabled title="Close search"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g id="search" fill="none" fill-rule="evenodd">
+    <path id="Shape" fill="#FFFFFF" fill-rule="nonzero" d="M12.5 5.625a5.875 5.875 0 1 1-3.489 10.602l-3.582 3.58-1.237-1.236 3.58-3.582A5.875 5.875 0 0 1 12.5 5.625zm0 1.75a4.125 4.125 0 0 0-3.336 6.551l.903.905A4.125 4.125 0 1 0 12.5 7.375z"/>
+  </g>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g id="close" fill="none" fill-rule="evenodd">
+    <polygon id="Path" fill="#FFFFFF" points="16.331 6.307 17.568 7.544 13.237 11.875 17.568 16.206 16.331 17.443 12 13.112 7.669 17.443 6.432 16.206 10.763 11.875 6.432 7.544 7.669 6.307 12 10.638"/>
+  </g>
+</svg>
+</button>
+      </div>
+      <div id="docs-search-results-container">
+        <div id="docs-search-results">
+      </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- !SEARCH -->
+
+<!-- DEMOS -->
+
+<script>
+  window.demos = {};
+</script>
+
+<div id="docs-demos-container" class="layout-container">
+  <div id="docs-demos-scroll-container"></div>
+    <div id="docs-demos"></div>
+  </div>
+</div>
+
+<!-- !DEMOS -->
+  </div>
+<script src="assets/js/scripts.js"></script></body>
+</html>
