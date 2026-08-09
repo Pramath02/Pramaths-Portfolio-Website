@@ -43650,8 +43650,10 @@ void main() {
     const outputObject = new CSS3DObject(stage.$output);
     const [$npmInstallCode] = utils_exports.$(".npm-install code");
     const learnMoreIcons = utils_exports.$(".learn-more .icon");
-    const copyButton = new CopyButton($npmInstallCode.innerHTML);
-    $npmInstallCode.appendChild(copyButton.$el);
+    if ($npmInstallCode) {
+      const copyButton = new CopyButton($npmInstallCode.innerHTML);
+      $npmInstallCode.appendChild(copyButton.$el);
+    }
     $page.classList.add("is-ready");
     const $codeEls = utils_exports.$(".sub-nav code");
     for (let i = 0; i < $codeEls.length; i++) {

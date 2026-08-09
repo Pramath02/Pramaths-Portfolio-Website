@@ -24,7 +24,7 @@
     'silver-sponsors': '/sponsors/silver-sponsors',
   };
 </script>
-<body data-template="easings">
+<body data-template="skills">
   <div class="page">
     <header id="site-header" class="layout-container text-ui ui-overlay">
   <div id="site-header-content">
@@ -223,6 +223,24 @@
 .code-preview-content header{background-color:var(--hex-bg-2);border-top-right-radius:var(--br-l);border-top-left-radius:var(--br-l);padding:0 var(--margin-s)}
 .code-preview-content .code-editor{background-color:var(--hex-bg-3);border-bottom-right-radius:var(--br-l);border-bottom-left-radius:var(--br-l);min-height:9rem}
 .skills-code-output code{display:block;padding:var(--margin-s);font-size:var(--text-xs);color:var(--hex-fg-3);line-height:1.6em;white-space:pre-wrap;word-break:break-word}
+
+/* ── Mobile responsive (skills) ── */
+@media(max-width:699px){
+  #skills-studio{padding:var(--margin-s) var(--margin-s)}
+  #skills-navigation{padding-left:0}
+  #skills-navigation .skills-category-items{gap:1px;flex-wrap:wrap}
+  #skills-navigation .skills-category-nav-item{flex:1 1 44%}
+  #skills-navigation .skills-category-nav-item:last-child .skills-category-link{border-top-right-radius:0;border-bottom-left-radius:var(--br-m);border-bottom-right-radius:var(--br-m)}
+  .skills-category-link{font-size:var(--text-xxs);padding:var(--margin-xxs) var(--margin-s);height:auto}
+  #skills-visualizer-container{min-height:12rem}
+  .skills-preview-visual{min-height:6rem}
+  .skills-pane-block{padding:var(--margin-s)}
+  .skills-code-output code{font-size:0.65rem;padding:var(--margin-s) var(--margin-xs);line-height:1.5em}
+  #site-footer .links-list li a span{white-space:normal}
+}
+@media(min-width:700px) and (max-width:1199px){
+  #skills-navigation{padding-left:0}
+}
 </style>
 <script>
 (function () {

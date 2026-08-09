@@ -430,6 +430,16 @@
       margin: 0 0 0.5rem;
       line-height: 1.3;
     }
+    .exp-ach-title a {
+      color: var(--exp-white);
+      text-decoration: none;
+      background-image: linear-gradient(to right, var(--exp-red), var(--exp-red));
+      background-size: 0% 2px;
+      background-repeat: no-repeat;
+      background-position: left bottom;
+      transition: background-size 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+    }
+    .exp-ach-title a:hover { color: var(--exp-red); background-size: 100% 2px; }
     .exp-ach-desc {
       font-size: 0.9rem;
       color: var(--exp-dim);
@@ -497,13 +507,33 @@
 
     /* ── Responsive ── */
     @media (max-width: 768px) {
-      .exp-hero { padding: 6rem 0 3rem; }
-      .exp-hero h1 { font-size: 2rem; }
-      .exp-section { padding: 3rem 0; }
-      .exp-featured { padding: 1.5rem; }
-      .exp-ach-card { flex-direction: column; align-items: flex-start; padding: 1.5rem; }
+      .exp-hero { padding: 5.5rem 0 2rem; }
+      .exp-hero h1 { font-size: clamp(1.5rem, 6vw, 2.25rem); }
+      .exp-hero p { font-size: 0.85rem; }
+      .exp-hero-inner { padding: 0 1rem; }
+      .exp-section { padding: 2rem 0; }
+      .exp-section-title { font-size: 1.15rem; }
+      .exp-timeline { padding-left: 1.5rem; }
+      .exp-timeline::before { left: 0.5rem; top: 8px; bottom: 8px; }
+      .exp-timeline-item { padding-left: 1.25rem; }
+      .exp-timeline-dot { left: -1.25rem; transform: none; }
+      .exp-timeline-date { font-size: 0.65rem; margin-bottom: 0.5rem; }
+      .exp-timeline-role { font-size: 0.95rem; }
+      .exp-timeline-desc { font-size: 0.8rem; }
+      .exp-featured { padding: 1.25rem; }
+      .exp-featured-title { font-size: 1rem; }
+      .exp-featured-desc { font-size: 0.8rem; }
+      .exp-featured-badge { font-size: 0.6rem; padding: 0.25rem 0.6rem; }
+      .exp-ach-card { flex-direction: column; align-items: flex-start; padding: 1.25rem; border-radius: 12px; }
+      .exp-ach-title { font-size: 1.05rem; }
+      .exp-ach-desc { font-size: 0.8rem; }
       .exp-ach-right { flex-direction: row; min-width: unset; gap: 1rem; }
       .exp-certs-grid { grid-template-columns: 1fr; }
+      .exp-cert-card { padding: 1rem; }
+      .exp-cert-title { font-size: 0.85rem; }
+      .exp-cert-org { font-size: 0.75rem; }
+      .exp-divider { padding: 0 1rem; }
+      #site-footer .links-list li a span { white-space: normal; }
     }
     @media (prefers-reduced-motion: reduce) {
       .exp-reveal, .exp-reveal-left, .exp-reveal-right, .exp-stagger > * {
@@ -524,7 +554,7 @@
     'silver-sponsors': '/sponsors/silver-sponsors',
   };
 </script>
-<body data-template="learn">
+<body data-template="experience">
   <div class="page">
     <header id="site-header" class="layout-container text-ui ui-overlay">
   <div id="site-header-content">
@@ -538,7 +568,7 @@
       <ul>
         <li><a class="main-nav-link docs-link" data-id="docs" href="projects.html" title="Projects"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
   <g id="sidebar" fill="none" fill-rule="evenodd">
-    <path id="rectangle" fill="#FFFFFF" fill-rule="nonzero" d="M16.167 6.125H7.833A3.375 3.375 0 0 0 4.458 9.5v5a3.375 3.375 3.375 0 0 0 3.375 3.375h8.334a3.375 3.375 0 0 0 3.375-3.375v-5a3.375 3.375 0 0 0-3.375-3.375zm-8.334 1.75h8.334c.897 0 1.625.728 1.625 1.625v5c0 .897-.728 1.625-1.625 1.625H7.833A1.625 1.625 0 0 1 6.208 14.5v-5c0-.897.728-1.625 1.625-1.625z"/>
+    <path id="rectangle" fill="#FFFFFF" fill-rule="nonzero" d="M16.167 6.125H7.833A3.375 3.375 0 0 0 4.458 9.5v5a3.375 3.375 0 0 0 3.375 3.375h8.334a3.375 3.375 0 0 0 3.375-3.375v-5a3.375 3.375 0 0 0-3.375-3.375zm-8.334 1.75h8.334c.897 0 1.625.728 1.625 1.625v5c0 .897-.728 1.625-1.625 1.625H7.833A1.625 1.625 0 0 1 6.208 14.5v-5c0-.897.728-1.625 1.625-1.625z"/>
     <polyline id="Path-42" stroke="#FFFFFF" stroke-width="1.75" points="9.5 7.75 9.5 12 9.5 16.25" data-points="13.5 8.75 10.5 12 13.5 15.25"/>
   </g>
 </svg>
@@ -786,6 +816,22 @@
           </div>
         </div>
 
+        <div class="exp-ach-card exp-reveal">
+          <div class="exp-ach-left">
+            <div class="exp-ach-badge">Research Publication</div>
+            <h4 class="exp-ach-title"><a href="https://ieeexplore.ieee.org/document/11306624" target="_blank">Efficient Neural Network Pruning through Causal Weight Identification and Performance Retention</a></h4>
+            <p class="exp-ach-desc">Co-authored a peer-reviewed paper presented at the <strong style="color:var(--exp-white)">2025 IEEE CONECCT</strong> — a method that prunes neural networks by isolating the causal weights behind misclassifications, cutting model size for resource-limited devices without sacrificing accuracy or explainability. Published in IEEE Xplore.</p>
+          </div>
+          <div class="exp-ach-right">
+            <div class="exp-ach-icon">🔬</div>
+            <div style="text-align:center;">
+              <div class="exp-ach-stat">IEEE</div>
+              <div class="exp-ach-stat-label">Xplore</div>
+            </div>
+            <div class="exp-ach-year">2025</div>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -803,6 +849,11 @@
   </g>
 </svg></a></li>
           <li><a class="sponsor" href="https://github.com/Pramath02" target="_blank" title="RVCE Business Marathon"><span>RVCE Business Marathon — Winner &amp; Runner-up</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a></li>
+          <li><a class="sponsor" href="https://ieeexplore.ieee.org/document/11306624" target="_blank" title="IEEE CONECCT 2025 — Research Paper"><span>IEEE CONECCT 2025 — Research Paper</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
   <g fill="none" fill-rule="evenodd">
     <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
   </g>

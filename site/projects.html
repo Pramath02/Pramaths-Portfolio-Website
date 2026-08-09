@@ -15,12 +15,190 @@
   <meta name="twitter:description" content="Pramath Srivastava — SDE at CodeFrontier. Coder, hustler & travelling enthusiast building apps and the web.">
   <link href="assets/css/styles.css" rel="stylesheet">
   <style>
-    /* Projects page — static layout, no docs/demos machinery */
+    /* ── Projects Page — anime.js-docs style interactive cards ── */
+    :root {
+      --proj-red: #ff4b4b;
+      --proj-white: #f6f4f2;
+      --proj-bg: #0d0d0d;
+      --proj-surface: #161616;
+      --proj-border: rgba(255,255,255,0.08);
+      --proj-dim: rgba(255,255,255,0.5);
+      --proj-dimmer: rgba(255,255,255,0.28);
+    }
     body[data-template="projects"] #docs-info { opacity: 1; }
     body[data-template="projects"] #docs-demos-container,
     body[data-template="projects"] #docs-demos-scroll-container { display: none; }
+    /* Base .docs-info reserves calc(var(--margin-m) + var(--demo-height)) = 216px of bottom
+       padding for the fixed demo overlay, which doesn't exist here. The footer is the last
+       child of .docs-info, so that padding left a blank gap below the footer on every viewport. */
+    body[data-template="projects"] .docs-info { padding-bottom: 0; }
+
+    /* ── Middle interactive cards column ── */
+    body[data-template="projects"] #projects-demos {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      align-self: flex-start;
+      padding-top: var(--margin-l);
+    }
+    /* Tablet: keep the sidebar, stack cards + info in the area to its right */
+    @media (min-width: 900px) and (max-width: 1199px) {
+      body[data-template="projects"] #projects-demos,
+      body[data-template="projects"] #docs-info {
+        width: calc(100% - var(--docs-sidebar-width));
+        margin-left: var(--docs-sidebar-width);
+      }
+      body[data-template="projects"] #projects-demos { padding-top: calc(var(--site-header-height) + var(--margin-s)); }
+    }
+    /* Desktop: 3-column docs layout; hide the floating docs toolbar (its search is disabled here) */
     @media (min-width: 1200px) {
-      body[data-template="projects"] #docs-info { width: calc(100% - var(--docs-sidebar-width)); }
+      body[data-template="projects"] #docs-nav { display: none; }
+      body[data-template="projects"] #projects-demos { width: var(--docs-demos-width); }
+    }
+    /* Mobile: off-canvas sidebar toggle (the docs controller that normally opens it doesn't run here) */
+    @media (max-width: 899px) {
+      body[data-template="projects"] #docs-sidebar.is-active { transform: translate(0); }
+      /* Collapse sidebar's flex contribution — it's sticky+translated but still takes 224×611px in flex row */
+      body[data-template="projects"] #docs-sidebar {
+        width: 0; min-height: 0; max-height: 0;
+        padding: 0; border: none; overflow: hidden;
+        flex: 0 0 0px;
+      }
+      body[data-template="projects"] #docs-info {
+        width: 100%; margin-left: 0; padding-left: 1rem; padding-right: 1rem;
+      }
+      body[data-template="projects"] #projects-demos {
+        width: 100%; padding-top: calc(var(--site-header-height) + var(--margin-s));
+        padding-left: 1rem; padding-right: 1rem;
+      }
+      body[data-template="projects"] #docs-info .docs-info-content {
+        padding: 0;
+      }
+      body[data-template="projects"] .proj-card {
+        padding: 1rem;
+      }
+      body[data-template="projects"] .proj-visual {
+        height: 160px;
+      }
+      #site-footer .links-list li a span {
+        white-space: normal;
+      }
+    }
+
+    /* ── Card scroll reveal (only when JS is active; no-JS keeps cards visible) ── */
+    .js-projects .proj-card {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1);
+    }
+    .js-projects .proj-card.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* ── Card base ── */
+    .proj-card {
+      position: relative;
+      background: var(--proj-surface);
+      border: 1px solid var(--proj-border);
+      border-radius: 14px;
+      padding: 1.25rem 1.25rem 1.1rem;
+      scroll-margin-top: calc(var(--site-header-height) + 1.5rem);
+    }
+    .proj-card-head { display: flex; align-items: baseline; gap: .7rem; margin-bottom: .45rem; }
+    .proj-card-index { color: var(--proj-red); font-family: var(--font-code); font-size: .78rem; letter-spacing: .05em; }
+    .proj-card h3 { margin: 0; color: var(--proj-white); font-size: 1.12rem; font-weight: 650; letter-spacing: .01em; }
+    .proj-card-blurb { margin: .3rem 0 .85rem; color: var(--proj-dim); font-size: .87rem; line-height: 1.55; }
+    .proj-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+    .proj-chip {
+      font-family: var(--font-code); font-size: .66rem; letter-spacing: .03em;
+      color: var(--proj-dim); border: 1px solid var(--proj-border);
+      border-radius: 999px; padding: .22rem .6rem;
+    }
+    .proj-visual {
+      position: relative;
+      height: 190px;
+      border: 1px solid var(--proj-border);
+      border-radius: 10px;
+      background:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 22px 22px;
+      overflow: hidden;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .proj-hint {
+      margin: .8rem 0 0;
+      display: flex; align-items: center; gap: .45rem;
+      font-size: .6rem; text-transform: uppercase; letter-spacing: .13em;
+      color: var(--proj-dimmer);
+    }
+    .proj-hint::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--proj-red); box-shadow: 0 0 8px rgba(255,75,75,.6); }
+    .proj-link {
+      display: inline-flex; align-items: center; gap: .35rem;
+      margin-top: .9rem; color: var(--proj-red);
+      font-size: .84rem; font-weight: 600; text-decoration: none;
+    }
+    .proj-link svg { width: 14px; height: 14px; }
+    .proj-link:hover { text-decoration: underline; }
+
+    /* ── iMusic equalizer ── */
+    .proj-eq { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 4px; padding: 1.2rem 1.3rem 1.1rem; }
+    .proj-bar {
+      flex: 1; min-width: 2px; height: 100%; border-radius: 2px;
+      background: linear-gradient(to top, var(--proj-red), rgba(255,75,75,.15));
+      transform-origin: bottom;
+    }
+    .proj-disc-wrap {
+      position: absolute; right: 1rem; bottom: 1rem;
+      width: 82px; height: 82px; display: grid; place-items: center;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.06), transparent 60%);
+    }
+    .proj-disc {
+      width: 76px; height: 76px; border-radius: 50%;
+      border: 1px solid var(--proj-border);
+      background: repeating-radial-gradient(circle at center, #101010 0 2px, #1d1d1d 2px 4px);
+      position: relative;
+    }
+    .proj-disc::before { content: ''; position: absolute; top: 0; left: 50%; width: 1px; height: 100%; margin-left: -.5px; background: rgba(255,255,255,.16); }
+    .proj-disc::after {
+      content: ''; position: absolute; inset: 0; margin: auto;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: var(--proj-red); box-shadow: 0 0 16px rgba(255,75,75,.55);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .proj-disc.is-playing { animation: proj-spin 6s linear infinite; }
+    }
+    @keyframes proj-spin { to { transform: rotate(360deg); } }
+
+    /* ── Portfolio cursor-trail dots ── */
+    .proj-dot {
+      position: absolute; width: 5px; height: 5px; border-radius: 50%;
+      background: var(--proj-red); box-shadow: 0 0 9px rgba(255,75,75,.6);
+      pointer-events: none;
+    }
+    .proj-dot.is-white { background: var(--proj-white); box-shadow: 0 0 9px rgba(246,244,242,.5); }
+
+    /* ── Depression Detector scatter ── */
+    .proj-scatter { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .proj-scatter:focus-visible { outline: 1px solid rgba(255,75,75,.6); outline-offset: -3px; border-radius: 4px; }
+    .proj-pt { fill: rgba(255,255,255,.32); transition: fill .22s ease; }
+    .proj-pt.is-flagged { fill: var(--proj-red); }
+    .proj-line { stroke: var(--proj-red); stroke-width: 1.5; stroke-dasharray: 3 3; stroke-linecap: round; }
+    .proj-count { font-family: var(--font-code); font-size: 8px; fill: var(--proj-dim); letter-spacing: .08em; }
+
+    /* ── Research neural-network pruning ── */
+    .proj-net { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .proj-net:focus-visible { outline: 1px solid rgba(255,75,75,.6); outline-offset: -3px; border-radius: 4px; }
+    .proj-net-edge { stroke: rgba(255,255,255,.18); stroke-width: 1; transition: stroke .25s ease, opacity .25s ease; }
+    .proj-net-edge.is-pruned { stroke: var(--proj-red); opacity: .15; stroke-dasharray: 3 2; }
+    .proj-net-node { fill: rgba(255,255,255,.35); transition: fill .25s ease, r .2s ease; }
+    .proj-net-node.is-pruned { fill: var(--proj-red); opacity: .45; }
+    .proj-net-label { font-family: var(--font-code); font-size: 7.5px; fill: var(--proj-dim); letter-spacing: .08em; }
+
+    /* ── Reduced motion ── */
+    @media (prefers-reduced-motion: reduce) {
+      .js-projects .proj-card { opacity: 1; transform: none; transition: none; }
     }
   </style>
 </head>
@@ -138,18 +316,8 @@
         All Projects                              </a>
                 </li>
           <li class="docs-nav-item" data-color="1">
-      <a class="docs-link" title="iMusic" href="projects.html#imusic" data-id="imusic">
-        iMusic                              </a>
-                  <ul class="docs-nav-item">
-          <li class="docs-nav-item" data-color="1">
-      <a class="docs-link" title="Tech Stack" href="projects.html#imusic" data-id="imusic-tech">
-        Tech Stack                              </a>
-                </li>
-          <li class="docs-nav-item" data-color="1">
-      <a class="docs-link" title="Features" href="projects.html#imusic" data-id="imusic-features">
-        Features                              </a>
-                </li>
-  </ul>
+      <a class="docs-link" title="Research — IEEE CONECCT 2025" href="projects.html#research" data-id="research">
+        Research                              </a>
           </li>
           <li class="docs-nav-item" data-color="2">
       <a class="docs-link" title="Portfolio Website" href="projects.html#portfolio" data-id="portfolio">
@@ -166,14 +334,28 @@
   </ul>
           </li>
           <li class="docs-nav-item" data-color="3">
+      <a class="docs-link" title="iMusic" href="projects.html#imusic" data-id="imusic">
+        iMusic                              </a>
+                  <ul class="docs-nav-item">
+          <li class="docs-nav-item" data-color="3">
+      <a class="docs-link" title="Tech Stack" href="projects.html#imusic" data-id="imusic-tech">
+        Tech Stack                              </a>
+                </li>
+          <li class="docs-nav-item" data-color="3">
+      <a class="docs-link" title="Features" href="projects.html#imusic" data-id="imusic-features">
+        Features                              </a>
+                </li>
+  </ul>
+          </li>
+          <li class="docs-nav-item" data-color="4">
       <a class="docs-link" title="Depression Detector" href="projects.html#depression-detector" data-id="depression-detector">
         Depression Detector                              </a>
                   <ul class="docs-nav-item">
-          <li class="docs-nav-item" data-color="3">
+          <li class="docs-nav-item" data-color="4">
       <a class="docs-link" title="Machine Learning" href="projects.html#depression-detector" data-id="depression-ml">
         Machine Learning                              </a>
                 </li>
-          <li class="docs-nav-item" data-color="3">
+          <li class="docs-nav-item" data-color="4">
       <a class="docs-link" title="Data Analysis" href="projects.html#depression-detector" data-id="depression-data">
         Data Analysis                              </a>
                 </li>
@@ -184,6 +366,96 @@
   </aside>
 
 <!-- !SIDEBAR -->
+
+<!-- PROJECTS DEMOS -->
+
+  <div id="projects-demos">
+
+    <article class="proj-card" id="research">
+      <div class="proj-card-head">
+        <span class="proj-card-index">01</span>
+        <h3>Research — Neural Network Pruning</h3>
+      </div>
+      <p class="proj-card-blurb">IEEE CONECCT 2025 — a chaos-stimulated method that identifies and prunes causal weights to shrink models while preserving accuracy.</p>
+      <div class="proj-chips">
+        <span class="proj-chip">TensorFlow</span><span class="proj-chip">PyTorch</span><span class="proj-chip">Python</span>
+      </div>
+      <div class="proj-visual">
+        <svg class="proj-net" data-prune viewBox="0 0 260 150" tabindex="0" role="img" aria-label="Interactive neural network pruning — hover to prune connections">
+        </svg>
+      </div>
+      <p class="proj-hint">Hover to prune the network</p>
+      <a class="proj-link" href="https://ieeexplore.ieee.org/document/11306624" target="_blank" title="Read the paper on IEEE Xplore">Read on IEEE Xplore<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a>
+    </article>
+
+    <article class="proj-card" id="portfolio">
+      <div class="proj-card-head">
+        <span class="proj-card-index">02</span>
+        <h3>Portfolio Website</h3>
+      </div>
+      <p class="proj-card-blurb">This very site — animated, responsive and component-driven, with a hand-crafted design system and real-time GitHub integration.</p>
+      <div class="proj-chips">
+        <span class="proj-chip">HTML</span><span class="proj-chip">CSS</span><span class="proj-chip">JavaScript</span><span class="proj-chip">React</span>
+      </div>
+      <div class="proj-visual" data-trail></div>
+      <p class="proj-hint">Move your cursor — draw a trail</p>
+      <a class="proj-link" href="https://github.com/Pramath02/Pramaths-Portfolio-Website" target="_blank" title="View Portfolio Website on GitHub">View on GitHub<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a>
+    </article>
+
+    <article class="proj-card" id="imusic">
+      <div class="proj-card-head">
+        <span class="proj-card-index">03</span>
+        <h3>iMusic</h3>
+      </div>
+      <p class="proj-card-blurb">Android music streaming app with Firebase auth, real-time playlists and a custom player UI built from scratch.</p>
+      <div class="proj-chips">
+        <span class="proj-chip">Java</span><span class="proj-chip">XML</span><span class="proj-chip">Firebase</span>
+      </div>
+      <div class="proj-visual" data-eq>
+        <div class="proj-eq"></div>
+        <div class="proj-disc-wrap"><div class="proj-disc"></div></div>
+      </div>
+      <p class="proj-hint">Hover to scrub the track</p>
+      <a class="proj-link" href="https://github.com/Pramath02/iMusicApp" target="_blank" title="View iMusic on GitHub">View on GitHub<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a>
+    </article>
+
+    <article class="proj-card" id="depression-detector">
+      <div class="proj-card-head">
+        <span class="proj-card-index">04</span>
+        <h3>Depression Detector</h3>
+      </div>
+      <p class="proj-card-blurb">Machine-learning analysis of behavioral signals — data preprocessing, feature engineering and classification in Python.</p>
+      <div class="proj-chips">
+        <span class="proj-chip">Python</span><span class="proj-chip">Pandas</span><span class="proj-chip">NumPy</span>
+      </div>
+      <div class="proj-visual">
+        <svg class="proj-scatter" data-scatter viewBox="0 0 260 150" tabindex="0" role="img" aria-label="Interactive classification threshold — move or drag to flag data points">
+          <line class="proj-line" x1="130" y1="5" x2="130" y2="145"/>
+        </svg>
+      </div>
+      <p class="proj-hint">Drag the decision line</p>
+      <a class="proj-link" href="https://github.com/Pramath02/Depression-Detector-Using-Social-Media" target="_blank" title="View Depression Detector on GitHub">View on GitHub<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a>
+    </article>
+
+  </div>
+
+<!-- !PROJECTS DEMOS -->
 
 <!-- INFOS -->
 
@@ -199,7 +471,25 @@
         </h1>
         <p>A collection of projects built with passion, exploring animation, design, machine learning, and mobile development.</p>
 
-<h2 id="imusic" class="heading-anchor"><a href="projects.html#imusic">iMusic — Android Music Streaming App</a></h2>
+<h2 class="heading-anchor"><a href="projects.html#research">Research — Efficient Neural Network Pruning</a></h2>
+<p><strong>Year:</strong> 2025 | <strong>Venue:</strong> IEEE CONECCT | <strong>Pages:</strong> 1–6 | <strong>DOI:</strong> 10.1109/CONECCT65861.2025.11306624</p>
+<p>A peer-reviewed research paper on efficient neural network pruning, co-authored and presented at the 2025 IEEE International Conference on Electronics, Computing and Communication Technologies (CONECCT). The method identifies the causal weights that drive misclassifications and prunes them via chaos-stimulated weight updating — reducing model size for resource-limited devices while preserving accuracy and explainability.</p>
+<p><a class="text-ui" href="https://ieeexplore.ieee.org/document/11306624" target="_blank" title="Read the paper on IEEE Xplore">Read on IEEE Xplore<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a></p>
+
+<h2 class="heading-anchor"><a href="projects.html#portfolio">Personal Portfolio Website</a></h2>
+<p><strong>Year:</strong> 2023 | <strong>Tech Stack:</strong> HTML, CSS, JavaScript, React</p>
+<p>An interactive portfolio web application showcasing skills, projects, and experience. Built with React for component-based architecture and state management. Features smooth animations, responsive design, and integrations with GitHub to dynamically display project information. This very site you're exploring now is the evolved version of this original portfolio.</p>
+<p><a class="text-ui" href="https://github.com/Pramath02/Pramaths-Portfolio-Website" target="_blank" title="View Portfolio on GitHub">View on GitHub<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a></p>
+
+<h2 class="heading-anchor"><a href="projects.html#imusic">iMusic — Android Music Streaming App</a></h2>
 <p><strong>Year:</strong> 2022 | <strong>Tech Stack:</strong> Java, XML, Android Studio, Firebase</p>
 <p>A feature-rich music streaming application for Android built from scratch. The app implements core music player functionality with a modern UI, user authentication via Firebase, and seamless playlist management. Designed to demonstrate proficiency in Android development, XML layouts, and real-time database integration.</p>
 <p><a class="text-ui" href="https://github.com/Pramath02/iMusicApp" target="_blank" title="View iMusic on GitHub">View on GitHub<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
@@ -208,16 +498,7 @@
   </g>
 </svg></a></p>
 
-<h2 id="portfolio" class="heading-anchor"><a href="projects.html#portfolio">Personal Portfolio Website</a></h2>
-<p><strong>Year:</strong> 2023 | <strong>Tech Stack:</strong> HTML, CSS, JavaScript, React</p>
-<p>An interactive portfolio web application showcasing skills, projects, and experience. Built with React for component-based architecture and state management. Features smooth animations, responsive design, and integrations with GitHub to dynamically display project information. This very site you're exploring now is the evolved version of this original portfolio.</p>
-<p><a class="text-ui" href="https://github.com/Pramath02/Portfolio-Website" target="_blank" title="View Portfolio on GitHub">View on GitHub<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
-  <g fill="none" fill-rule="evenodd">
-    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
-  </g>
-</svg></a></p>
-
-<h2 id="depression-detector" class="heading-anchor"><a href="projects.html#depression-detector">Depression Detector — ML Analysis Tool</a></h2>
+<h2 class="heading-anchor"><a href="projects.html#depression-detector">Depression Detector — ML Analysis Tool</a></h2>
 <p><strong>Year:</strong> 2024 | <strong>Tech Stack:</strong> Python, Pandas, NumPy, Jupyter Notebook</p>
 <p>A machine learning project analyzing behavioral and textual patterns to identify potential depression indicators. Built with Python data science libraries, it processes structured datasets, performs statistical analysis, and applies classification models. Demonstrates expertise in data preprocessing, feature engineering, and ML model evaluation using Jupyter for exploratory analysis.</p>
 <p><a class="text-ui" href="https://github.com/Pramath02/Depression-Detector-Using-Social-Media" target="_blank" title="View Depression Detector on GitHub">View on GitHub<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
@@ -231,7 +512,7 @@
         </div>
         <ul class="links-list">
                           <li>
-            <a class="text-ui" title="iMusic" href="projects.html#imusic" data-id="imusic">iMusic<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+            <a class="text-ui" title="Research" href="projects.html#research" data-id="research">Research<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
   <g fill="none" fill-rule="evenodd">
     <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
   </g>
@@ -240,6 +521,14 @@
           </li>
                           <li>
             <a class="text-ui" title="Portfolio Website" href="projects.html#portfolio" data-id="portfolio">Portfolio Website<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg>
+</a>
+          </li>
+                          <li>
+            <a class="text-ui" title="iMusic" href="projects.html#imusic" data-id="imusic">iMusic<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
   <g fill="none" fill-rule="evenodd">
     <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
   </g>
@@ -278,6 +567,11 @@
   </g>
 </svg></a></li>
           <li><a class="sponsor" href="https://github.com/Pramath02" target="_blank" title="RVCE Business Marathon"><span>RVCE Business Marathon — Winner &amp; Runner-up</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+  <g fill="none" fill-rule="evenodd">
+    <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
+  </g>
+</svg></a></li>
+          <li><a class="sponsor" href="https://ieeexplore.ieee.org/document/11306624" target="_blank" title="IEEE CONECCT 2025 — Research Paper"><span>IEEE CONECCT 2025 — Research Paper</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
   <g fill="none" fill-rule="evenodd">
     <polygon fill="currentColor" fill-rule="nonzero" points="17.737 11.987 12.5 17.225 11.263 15.987 14.388 12.862 6.5 12.862 6.5 11.112 14.388 11.112 11.263 7.987 12.5 6.75"/>
   </g>
@@ -413,5 +707,326 @@
 
 <!-- !DEMOS -->
   </div>
-<script src="assets/js/scripts.js"></script></body>
+<script src="assets/js/scripts.js"></script>
+<script src="assets/js/vendor/anime.umd.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ── Guard helpers ── */
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var animeGlobal = window.anime;
+  var canAnimate = !!animeGlobal && !reduceMotion;
+  var clamp = function (v, min, max) { return Math.max(min, Math.min(max, v)); };
+
+  /* Mark JS as active so cards animate in (no-JS → cards stay visible) */
+  document.documentElement.classList.add('js-projects');
+
+  /* ── Mobile off-canvas sidebar toggle (docs controller doesn't run on this template) ── */
+  var $toggleSidebar = document.getElementById('toggle-sidebar');
+  var $docsSidebar = document.getElementById('docs-sidebar');
+  if ($toggleSidebar && $docsSidebar) {
+    $toggleSidebar.addEventListener('click', function (e) {
+      e.preventDefault();
+      $docsSidebar.classList.toggle('is-active');
+      $toggleSidebar.classList.toggle('is-active');
+    });
+    $docsSidebar.addEventListener('click', function (e) {
+      if (e.target.closest('.docs-link')) {
+        $docsSidebar.classList.remove('is-active');
+        $toggleSidebar.classList.remove('is-active');
+      }
+    });
+  }
+
+  /* ── Card scroll reveal ── */
+  var $cards = Array.prototype.slice.call(document.querySelectorAll('.proj-card'));
+  var reveal = function (el) { el.classList.add('is-visible'); };
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          reveal(entry.target);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    $cards.forEach(function (el) { io.observe(el); });
+  } else {
+    $cards.forEach(reveal);
+  }
+  if (!canAnimate) {
+    /* Reduced motion or no anime → still show the cards (static) */
+    $cards.forEach(reveal);
+  }
+
+  /* ═══════════ 1. iMusic — scrubbable equalizer ═══════════ */
+  function initEqualizer() {
+    var $visual = document.querySelector('[data-eq]');
+    if (!$visual) return;
+    var $eq = $visual.querySelector('.proj-eq');
+    var heights = [22, 46, 34, 58, 40, 30, 66, 38, 52, 28, 62, 42, 50, 32];
+    var bars = heights.map(function (h) {
+      var bar = document.createElement('div');
+      bar.className = 'proj-bar';
+      bar.style.transform = 'scaleY(' + (h / 100) + ')';
+      $eq.appendChild(bar);
+      return bar;
+    });
+    if (!canAnimate) return;
+    var tl = animeGlobal.createTimeline({ autoplay: true, loop: true });
+    bars.forEach(function (bar, idx) {
+      var next = heights[(idx + 4) % heights.length] / 100;
+      tl.add(bar, { scaleY: next, duration: 900, ease: 'inOutSine' }, idx * 160);
+      tl.add(bar, { scaleY: heights[idx] / 100, duration: 900, ease: 'inOutSine' }, idx * 160 + 500);
+    });
+    var $disc = $visual.querySelector('.proj-disc');
+    if ($disc) {
+      /* Continuous spin is a pure CSS keyframe animation (robust, GPU-friendly) */
+      $disc.classList.add('is-playing');
+    }
+    $visual.addEventListener('pointermove', function (e) {
+      var rect = $visual.getBoundingClientRect();
+      var p = clamp((e.clientX - rect.left) / rect.width, 0, 1);
+      tl.pause();
+      tl.seek(p * tl.iterationDuration);
+    });
+    $visual.addEventListener('pointerleave', function () {
+      tl.play();
+    });
+  }
+
+  /* ═══════════ 2. Portfolio — cursor trail ═══════════ */
+  function initTrail() {
+    var $trail = document.querySelector('[data-trail]');
+    if (!$trail || !canAnimate) return;
+    var dots = [];
+    var lastSpawn = 0;
+    function spawn(clientX, clientY) {
+      var rect = $trail.getBoundingClientRect();
+      var dot = document.createElement('div');
+      dot.className = 'proj-dot' + (dots.length % 3 === 0 ? ' is-white' : '');
+      dot.style.left = (clientX - rect.left - 2.5) + 'px';
+      dot.style.top = (clientY - rect.top - 2.5) + 'px';
+      $trail.appendChild(dot);
+      dots.push(dot);
+      if (dots.length > 80) {
+        var oldest = dots.shift();
+        if (oldest.parentNode) oldest.remove();
+      }
+      var vx = (Math.random() - 0.5) * 70;
+      var vy = -28 - Math.random() * 42;
+      animeGlobal.animate(dot, {
+        translateX: [0, vx],
+        translateY: [0, vy],
+        scale: [1, 0],
+        opacity: [0.9, 0],
+        duration: 700 + Math.random() * 420,
+        ease: 'out',
+        onComplete: function () { if (dot.parentNode) dot.remove(); }
+      });
+    }
+    $trail.addEventListener('pointermove', function (e) {
+      var now = performance.now();
+      if (now - lastSpawn < 38) return;
+      lastSpawn = now;
+      spawn(e.clientX, e.clientY);
+    });
+    $trail.addEventListener('pointerdown', function (e) {
+      var x = e.clientX, y = e.clientY;
+      for (var i = 0; i < 14; i++) {
+        (function (i) { setTimeout(function () { spawn(x, y); }, i * 16); })(i);
+      }
+    });
+  }
+
+  /* ═══════════ 3. Depression Detector — draggable threshold ═══════════ */
+  function initScatter() {
+    var $svg = document.querySelector('[data-scatter]');
+    if (!$svg) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var W = 260, H = 150, count = 22;
+    var seed = 7;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    var pts = [];
+    for (var i = 0; i < count; i++) {
+      var cx = 16 + rnd() * (W - 32);
+      var cy = 20 + rnd() * (H - 40);
+      var circle = document.createElementNS(NS, 'circle');
+      circle.setAttribute('class', 'proj-pt');
+      circle.setAttribute('cx', cx);
+      circle.setAttribute('cy', cy);
+      circle.setAttribute('r', 3);
+      $svg.appendChild(circle);
+      pts.push({ el: circle, cx: cx });
+    }
+    var $line = $svg.querySelector('.proj-line');
+    var label = document.createElementNS(NS, 'text');
+    label.setAttribute('class', 'proj-count');
+    label.setAttribute('x', W / 2);
+    label.setAttribute('y', 11);
+    label.setAttribute('text-anchor', 'middle');
+    $svg.appendChild(label);
+    function renderThreshold(cx2) {
+      cx2 = clamp(cx2, 10, W - 10);
+      $line.setAttribute('x2', cx2);
+      var flagged = 0;
+      pts.forEach(function (p) {
+        var on = p.cx < cx2;
+        p.el.classList.toggle('is-flagged', on);
+        if (on) flagged++;
+      });
+      label.textContent = 'flagged: ' + flagged + ' / ' + count;
+    }
+    function applyThreshold(x) {
+      var cx2 = clamp(x, 10, W - 10);
+      $line.setAttribute('x1', cx2);
+      renderThreshold(cx2);
+    }
+    var $visual = $svg.closest('.proj-visual');
+    $svg.setAttribute('tabindex', '0');
+    $visual.addEventListener('pointermove', function (e) {
+      var rect = $visual.getBoundingClientRect();
+      applyThreshold((e.clientX - rect.left) / rect.width * W);
+    });
+    $visual.addEventListener('pointerleave', function () {
+      if (canAnimate) {
+        animeGlobal.animate($line, {
+          x1: W / 2,
+          duration: 550,
+          ease: 'outElastic(1, .6)',
+          onUpdate: function () { renderThreshold(parseFloat($line.getAttribute('x1')) || W / 2); }
+        });
+      } else {
+        applyThreshold(W / 2);
+      }
+    });
+    $svg.addEventListener('keydown', function (e) {
+      var step = 0;
+      if (e.key === 'ArrowLeft') step = -10;
+      if (e.key === 'ArrowRight') step = 10;
+      if (step) {
+        e.preventDefault();
+        applyThreshold(parseFloat($line.getAttribute('x1')) + step);
+      }
+    });
+    applyThreshold(W / 2);
+  }
+
+  /* ═══════════ 4. Research — neural-network pruning ═══════════ */
+  function initPruning() {
+    var $svg = document.querySelector('[data-prune]');
+    if (!$svg) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var W = 260, H = 150;
+    /* 3-layer net: 4 input → 5 hidden → 2 output */
+    var layers = [
+      [{ x: 38, y: 28 }, { x: 38, y: 62 }, { x: 38, y: 96 }, { x: 38, y: 130 }],
+      [{ x: 130, y: 18 }, { x: 130, y: 48 }, { x: 130, y: 78 }, { x: 130, y: 108 }, { x: 130, y: 138 }],
+      [{ x: 222, y: 50 }, { x: 222, y: 110 }]
+    ];
+    var edges = [];
+    var nodes = [];
+    /* seed for deterministic pruning order */
+    var seed = 13;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+
+    /* draw edges */
+    for (var l = 0; l < layers.length - 1; l++) {
+      layers[l].forEach(function (from) {
+        layers[l + 1].forEach(function (to) {
+          var line = document.createElementNS(NS, 'line');
+          line.setAttribute('class', 'proj-net-edge');
+          line.setAttribute('x1', from.x); line.setAttribute('y1', from.y);
+          line.setAttribute('x2', to.x);   line.setAttribute('y2', to.y);
+          $svg.appendChild(line);
+          edges.push({ el: line, strength: rnd() });
+        });
+      });
+    }
+    /* draw nodes */
+    layers.forEach(function (layer) {
+      layer.forEach(function (pt) {
+        var c = document.createElementNS(NS, 'circle');
+        c.setAttribute('class', 'proj-net-node');
+        c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.setAttribute('r', 4);
+        $svg.appendChild(c);
+        nodes.push(c);
+      });
+    });
+    /* layer labels */
+    ['IN', 'HIDDEN', 'OUT'].forEach(function (txt, i) {
+      var t = document.createElementNS(NS, 'text');
+      t.setAttribute('class', 'proj-net-label');
+      t.setAttribute('x', layers[i][0].x);
+      t.setAttribute('y', 8);
+      t.setAttribute('text-anchor', 'middle');
+      t.textContent = txt;
+      $svg.appendChild(t);
+    });
+
+    /* sort edges weakest-first → prune in order on hover progress */
+    var sorted = edges.slice().sort(function (a, b) { return a.strength - b.strength; });
+    var pruneRatio = 0;
+    function renderPrune(ratio) {
+      pruneRatio = clamp(ratio, 0, 1);
+      var cutoff = Math.floor(sorted.length * pruneRatio);
+      edges.forEach(function (e, i) {
+        var pruned = sorted.indexOf(e) < cutoff;
+        e.el.classList.toggle('is-pruned', pruned);
+      });
+      /* dim nodes that have ALL connections pruned */
+      nodes.forEach(function (n) {
+        var cx = parseFloat(n.getAttribute('cx'));
+        var cy = parseFloat(n.getAttribute('cy'));
+        var connected = edges.filter(function (e) {
+          var onLine = (
+            (parseFloat(e.el.getAttribute('x1')) === cx && parseFloat(e.el.getAttribute('y1')) === cy) ||
+            (parseFloat(e.el.getAttribute('x2')) === cx && parseFloat(e.el.getAttribute('y2')) === cy)
+          );
+          return onLine && !e.el.classList.contains('is-pruned');
+        });
+        n.classList.toggle('is-pruned', connected.length === 0);
+      });
+    }
+
+    var $visual = $svg.closest('.proj-visual');
+    $visual.addEventListener('pointermove', function (e) {
+      var rect = $visual.getBoundingClientRect();
+      var ratio = clamp((e.clientX - rect.left) / rect.width, 0, 1);
+      renderPrune(ratio);
+    });
+    $visual.addEventListener('pointerleave', function () {
+      if (canAnimate) {
+        /* ease back to 0% pruned */
+        var current = pruneRatio;
+        animeGlobal.animate({ pruned: current }, {
+          pruned: 0,
+          duration: 600,
+          ease: 'outCubic',
+          onUpdate: function (anim) { renderPrune(anim.pruned); }
+        });
+      } else {
+        renderPrune(0);
+      }
+    });
+    /* keyboard a11y: ← → arrows */
+    $svg.addEventListener('keydown', function (e) {
+      var step = 0;
+      if (e.key === 'ArrowLeft') step = -0.08;
+      if (e.key === 'ArrowRight') step = 0.08;
+      if (step) {
+        e.preventDefault();
+        renderPrune(pruneRatio + step);
+      }
+    });
+    renderPrune(0);
+  }
+
+  initEqualizer();
+  initTrail();
+  initScatter();
+  initPruning();
+})();
+</script></body>
 </html>
