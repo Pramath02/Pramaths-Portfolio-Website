@@ -15,22 +15,503 @@
   <meta name="twitter:description" content="Professional experience, education, leadership positions, certifications, and achievements of Pramath Srivastava.">
   <link href="assets/css/styles.css" rel="stylesheet">
   <style>
-    #achievements-grid { display: flex; flex-direction: column; gap: 2rem; margin-bottom: 2rem; }
-    .ach-card { position: relative; border-radius: 16px; padding: 2rem 2.5rem; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); display: flex; justify-content: space-between; align-items: center; gap: 2rem; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); transition: all 0.4s ease; }
-    .ach-card::before { content: ''; position: absolute; inset: 0; border-radius: 16px; padding: 2px; background: var(--ach-gradient); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0.7; transition: opacity 0.4s ease; }
-    .ach-card:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 20px 60px var(--ach-glow); }
-    .ach-card:hover::before { opacity: 1; }
-    .ach-left { flex: 1; }
-    .ach-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; background: rgba(255,255,255,0.05); color: var(--ach-accent); margin-bottom: 1rem; }
-    .ach-title { font-size: 1.4rem; font-weight: 700; margin: 0 0 0.6rem; color: var(--ach-accent); line-height: 1.3; }
-    .ach-desc { font-size: 0.95rem; opacity: 0.75; line-height: 1.6; margin: 0; }
-    .ach-right { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; min-width: 100px; }
-    .ach-icon { font-size: 3rem; filter: drop-shadow(0 0 15px var(--ach-glow)); animation: achFloat 3s ease-in-out infinite; }
-    .ach-year { font-size: 0.8rem; opacity: 0.5; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; }
-    .ach-stat { font-size: 1.8rem; font-weight: 800; color: var(--ach-accent); line-height: 1; }
-    .ach-stat-label { font-size: 0.7rem; opacity: 0.5; text-transform: uppercase; letter-spacing: 0.1em; }
-    @keyframes achFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-    @media (max-width: 700px) { .ach-card { flex-direction: column; align-items: flex-start; text-align: left; } .ach-right { flex-direction: row; min-width: unset; } .ach-icon { font-size: 2rem; } .ach-title { font-size: 1.2rem; } }
+    /* ── Experience Page Styles ── */
+    :root {
+      --exp-red: #ff4b4b;
+      --exp-white: #f6f4f2;
+      --exp-bg: #0d0d0d;
+      --exp-surface: #161616;
+      --exp-border: rgba(255,255,255,0.06);
+      --exp-dim: rgba(255,255,255,0.45);
+      --exp-dimmer: rgba(255,255,255,0.25);
+    }
+
+    /* ── Scroll reveal base ── */
+    .exp-reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .exp-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .exp-reveal-left {
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .exp-reveal-left.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .exp-reveal-right {
+      opacity: 0;
+      transform: translateX(50px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .exp-reveal-right.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ── Hero ── */
+    .exp-hero {
+      position: relative;
+      padding: 8rem 0 4rem;
+      overflow: hidden;
+    }
+    .exp-hero-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 1;
+    }
+    .exp-hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--exp-red);
+      margin-bottom: 2rem;
+    }
+    .exp-hero-label::before {
+      content: '';
+      width: 32px;
+      height: 1px;
+      background: var(--exp-red);
+    }
+    .exp-hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      color: var(--exp-white);
+      line-height: 1.1;
+      margin: 0 0 1.5rem;
+      text-wrap: balance;
+    }
+    .exp-hero h1 em {
+      font-style: normal;
+      color: var(--exp-red);
+    }
+    .exp-hero p {
+      font-size: 1.1rem;
+      color: var(--exp-dim);
+      line-height: 1.7;
+      max-width: 600px;
+    }
+
+    /* ── Decorative background line ── */
+    .exp-hero-bg-line {
+      position: absolute;
+      top: 0;
+      right: -100px;
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, var(--exp-red), transparent);
+      opacity: 0.15;
+    }
+    .exp-hero-bg-line:nth-child(2) {
+      right: -50px;
+      opacity: 0.08;
+    }
+    .exp-hero-bg-dot {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--exp-red);
+      opacity: 0.3;
+      animation: expPulse 3s ease-in-out infinite;
+    }
+    .exp-hero-bg-dot:nth-child(3) { top: 20%; right: 15%; animation-delay: 0s; }
+    .exp-hero-bg-dot:nth-child(4) { top: 50%; right: 8%; animation-delay: 1s; }
+    .exp-hero-bg-dot:nth-child(5) { top: 75%; right: 20%; animation-delay: 2s; }
+
+    @keyframes expPulse {
+      0%, 100% { opacity: 0.15; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.8); }
+    }
+
+    /* ── Section wrapper ── */
+    .exp-section {
+      position: relative;
+      padding: 4rem 0;
+    }
+    .exp-section-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ── Section header ── */
+    .exp-section-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .exp-section-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255,75,75,0.08);
+      border: 1px solid rgba(255,75,75,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .exp-section-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--exp-red);
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .exp-section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--exp-white);
+      margin: 0;
+    }
+    .exp-section-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, rgba(255,75,75,0.3), transparent);
+    }
+
+    /* ── Timeline ── */
+    .exp-timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+    .exp-timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--exp-red), rgba(255,75,75,0.1));
+    }
+
+    /* ── Timeline item ── */
+    .exp-timeline-item {
+      position: relative;
+      padding: 0 0 3rem 2.5rem;
+    }
+    .exp-timeline-item:last-child {
+      padding-bottom: 0;
+    }
+    .exp-timeline-dot {
+      position: absolute;
+      left: -2rem;
+      top: 6px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--exp-red);
+      box-shadow: 0 0 0 4px rgba(255,75,75,0.15);
+      transform: translateX(-4px);
+      transition: box-shadow 0.3s ease;
+    }
+    .exp-timeline-item:hover .exp-timeline-dot {
+      box-shadow: 0 0 0 8px rgba(255,75,75,0.1);
+    }
+    .exp-timeline-year {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--exp-red);
+      margin-bottom: 0.5rem;
+    }
+    .exp-timeline-role {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--exp-white);
+      margin: 0 0 0.3rem;
+      line-height: 1.3;
+    }
+    .exp-timeline-org {
+      font-size: 0.9rem;
+      color: var(--exp-dim);
+      margin: 0 0 0.4rem;
+    }
+    .exp-timeline-desc {
+      font-size: 0.85rem;
+      color: var(--exp-dimmer);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* ── Featured card (Professional Experience) ── */
+    .exp-featured {
+      position: relative;
+      background: var(--exp-surface);
+      border: 1px solid var(--exp-border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      overflow: hidden;
+      transition: border-color 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .exp-featured::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--exp-red), transparent);
+      opacity: 0.6;
+    }
+    .exp-featured:hover {
+      border-color: rgba(255,75,75,0.2);
+      transform: translateY(-2px);
+    }
+    .exp-featured-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: rgba(255,75,75,0.08);
+      color: var(--exp-red);
+      border: 1px solid rgba(255,75,75,0.15);
+      margin-bottom: 1.2rem;
+    }
+    .exp-featured-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--exp-red);
+      animation: expPulse 2s ease-in-out infinite;
+    }
+    .exp-featured-role {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--exp-white);
+      margin: 0 0 0.4rem;
+    }
+    .exp-featured-org {
+      font-size: 1rem;
+      color: var(--exp-red);
+      margin: 0 0 1rem;
+      font-weight: 500;
+    }
+    .exp-featured-desc {
+      font-size: 0.95rem;
+      color: var(--exp-dim);
+      line-height: 1.7;
+      margin: 0 0 1.5rem;
+    }
+    .exp-featured-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .exp-tag {
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      background: rgba(255,255,255,0.04);
+      color: var(--exp-dim);
+      border: 1px solid var(--exp-border);
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
+    .exp-tag:hover {
+      color: var(--exp-white);
+      border-color: rgba(255,255,255,0.15);
+    }
+
+    /* ── Certifications grid ── */
+    .exp-certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+    }
+    .exp-cert-card {
+      position: relative;
+      background: var(--exp-surface);
+      border: 1px solid var(--exp-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+    }
+    .exp-cert-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--exp-red);
+      transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .exp-cert-card:hover {
+      border-color: rgba(255,75,75,0.2);
+      transform: translateY(-3px);
+    }
+    .exp-cert-card:hover::after {
+      width: 100%;
+    }
+    .exp-cert-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--exp-white);
+      margin: 0 0 0.3rem;
+    }
+    .exp-cert-org {
+      font-size: 0.8rem;
+      color: var(--exp-dimmer);
+    }
+
+    /* ── Achievements ── */
+    .exp-ach-card {
+      position: relative;
+      background: var(--exp-surface);
+      border: 1px solid var(--exp-border);
+      border-radius: 16px;
+      padding: 2rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      overflow: hidden;
+      transition: border-color 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .exp-ach-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(255,75,75,0.3), transparent 50%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .exp-ach-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255,75,75,0.2);
+    }
+    .exp-ach-left { flex: 1; }
+    .exp-ach-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: rgba(255,75,75,0.08);
+      color: var(--exp-red);
+      margin-bottom: 1rem;
+    }
+    .exp-ach-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--exp-white);
+      margin: 0 0 0.5rem;
+      line-height: 1.3;
+    }
+    .exp-ach-desc {
+      font-size: 0.9rem;
+      color: var(--exp-dim);
+      line-height: 1.6;
+      margin: 0;
+    }
+    .exp-ach-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 100px;
+    }
+    .exp-ach-icon {
+      font-size: 2.5rem;
+      filter: drop-shadow(0 0 12px rgba(255,75,75,0.2));
+      animation: expFloat 4s ease-in-out infinite;
+    }
+    .exp-ach-stat {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--exp-red);
+      line-height: 1;
+    }
+    .exp-ach-stat-label {
+      font-size: 0.65rem;
+      color: var(--exp-dimmer);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .exp-ach-year {
+      font-size: 0.7rem;
+      color: var(--exp-dimmer);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    @keyframes expFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* ── Divider ── */
+    .exp-divider {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .exp-divider-line {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--exp-border), transparent);
+    }
+
+    /* ── Stagger children ── */
+    .exp-stagger > * {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .exp-stagger.is-visible > *:nth-child(1) { transition-delay: 0ms; opacity: 1; transform: translateY(0); }
+    .exp-stagger.is-visible > *:nth-child(2) { transition-delay: 80ms; opacity: 1; transform: translateY(0); }
+    .exp-stagger.is-visible > *:nth-child(3) { transition-delay: 160ms; opacity: 1; transform: translateY(0); }
+    .exp-stagger.is-visible > *:nth-child(4) { transition-delay: 240ms; opacity: 1; transform: translateY(0); }
+    .exp-stagger.is-visible > *:nth-child(5) { transition-delay: 320ms; opacity: 1; transform: translateY(0); }
+    .exp-stagger.is-visible > *:nth-child(6) { transition-delay: 400ms; opacity: 1; transform: translateY(0); }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .exp-hero { padding: 6rem 0 3rem; }
+      .exp-hero h1 { font-size: 2rem; }
+      .exp-section { padding: 3rem 0; }
+      .exp-featured { padding: 1.5rem; }
+      .exp-ach-card { flex-direction: column; align-items: flex-start; padding: 1.5rem; }
+      .exp-ach-right { flex-direction: row; min-width: unset; gap: 1rem; }
+      .exp-certs-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .exp-reveal, .exp-reveal-left, .exp-reveal-right, .exp-stagger > * {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 <script>
@@ -57,7 +538,7 @@
       <ul>
         <li><a class="main-nav-link docs-link" data-id="docs" href="projects.html" title="Projects"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
   <g id="sidebar" fill="none" fill-rule="evenodd">
-    <path id="rectangle" fill="#FFFFFF" fill-rule="nonzero" d="M16.167 6.125H7.833A3.375 3.375 0 0 0 4.458 9.5v5a3.375 3.375 0 0 0 3.375 3.375h8.334a3.375 3.375 0 0 0 3.375-3.375v-5a3.375 3.375 0 0 0-3.375-3.375zm-8.334 1.75h8.334c.897 0 1.625.728 1.625 1.625v5c0 .897-.728 1.625-1.625 1.625H7.833A1.625 1.625 0 0 1 6.208 14.5v-5c0-.897.728-1.625 1.625-1.625z"/>
+    <path id="rectangle" fill="#FFFFFF" fill-rule="nonzero" d="M16.167 6.125H7.833A3.375 3.375 0 0 0 4.458 9.5v5a3.375 3.375 3.375 0 0 0 3.375 3.375h8.334a3.375 3.375 0 0 0 3.375-3.375v-5a3.375 3.375 0 0 0-3.375-3.375zm-8.334 1.75h8.334c.897 0 1.625.728 1.625 1.625v5c0 .897-.728 1.625-1.625 1.625H7.833A1.625 1.625 0 0 1 6.208 14.5v-5c0-.897.728-1.625 1.625-1.625z"/>
     <polyline id="Path-42" stroke="#FFFFFF" stroke-width="1.75" points="9.5 7.75 9.5 12 9.5 16.25" data-points="13.5 8.75 10.5 12 13.5 15.25"/>
   </g>
 </svg>
@@ -104,127 +585,212 @@
 </button>
   </div>
   </header>
+
 <main id="learn" class="layout-container">
-  <section id="learn-animejs">
-    <section class="home-section text-layout">
-      <div class="home-section-content">
-        <div id="learn-header" class="home-section-centered">
-          <div class="learn-header-text">
-            <h2 class="text-xxxl"><span class="line">Building </span><br><span class="word-jaw">experience</span> <span class="word-websites">one project at a time</span></h2>
-            <p class="text-l">From professional software engineering to leadership roles, certifications to national-level achievements — a journey of continuous growth and learning.</p>
-            <p>Driven by curiosity, empowered by collaboration, and committed to making an impact.</p>
-          </div>
-          <div class="learn-email-signup">
-            <h3 style="margin-bottom: 2rem; font-size: 1.5rem; border-bottom: 2px solid rgba(0,255,170,0.3); padding-bottom: 1rem;">
-              Professional Experience
-            </h3>
-            <div style="margin-bottom: 2.5rem;">
-              <h4 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: #00ffaa;">Associate Software Engineer — CodeFrontier Software Private Limited</h4>
-              <p style="font-size: 0.95rem; opacity: 0.8; margin-bottom: 0.25rem;">Engineering full-stack products, data platforms, and AI-assisted workflows</p>
-              <p style="font-size: 0.9rem; opacity: 0.6;">Present</p>
-            </div>
 
-            <h3 style="margin-bottom: 2rem; font-size: 1.5rem; border-bottom: 2px solid rgba(0,255,170,0.3); padding-bottom: 1rem;">
-              Education
-            </h3>
-            <div style="margin-bottom: 2.5rem;">
-              <h4 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: #00ffaa;">NITTE Meenakshi Institute of Technology</h4>
-              <p style="font-size: 0.95rem; opacity: 0.8; margin-bottom: 0.25rem;">Bachelor of Science in Information Science & Engineering</p>
-              <p style="font-size: 0.9rem; opacity: 0.6;">2025 • CGPA: 8.49</p>
-            </div>
-            <div style="margin-bottom: 2.5rem;">
-              <h4 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: #ffcc2a;">Oxford Public School</h4>
-              <p style="font-size: 0.95rem; opacity: 0.8; margin-bottom: 0.25rem;">Higher Secondary Education</p>
-              <p style="font-size: 0.9rem; opacity: 0.6;">2021 • 80.2%</p>
-            </div>
-            <div style="margin-bottom: 3rem;">
-              <h4 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: #ff4b4b;">St. Joseph's School</h4>
-              <p style="font-size: 0.95rem; opacity: 0.8; margin-bottom: 0.25rem;">Secondary Education</p>
-              <p style="font-size: 0.9rem; opacity: 0.6;">2019 • 92%</p>
-            </div>
+  <!-- ═══ HERO ═══ -->
+  <section class="exp-hero">
+    <div class="exp-hero-bg-line"></div>
+    <div class="exp-hero-bg-line"></div>
+    <div class="exp-hero-bg-dot"></div>
+    <div class="exp-hero-bg-dot"></div>
+    <div class="exp-hero-bg-dot"></div>
+    <div class="exp-hero-inner exp-reveal">
+      <div class="exp-hero-label">Experience</div>
+      <h1>Building experience<br>one <em>project</em> at a time</h1>
+      <p>From professional software engineering to leadership roles, certifications to national-level achievements — a journey of continuous growth and learning.</p>
+    </div>
+  </section>
 
-            <h3 style="margin-bottom: 2rem; font-size: 1.5rem; border-bottom: 2px solid rgba(38,242,213,0.3); padding-bottom: 1rem;">
-              Leadership & Positions
-            </h3>
-            <div style="margin-bottom: 2.5rem;">
-              <h4 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: #26f2d5;">Head of Design — Enigma</h4>
-              <p style="font-size: 0.95rem; opacity: 0.8; margin-bottom: 0.25rem;">Leading design initiatives and visual identity</p>
-              <p style="font-size: 0.9rem; opacity: 0.6;">June 2022 – Present</p>
-            </div>
-            <div style="margin-bottom: 2.5rem;">
-              <h4 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: #26f2d5;">Core Committee — Anaadyanta</h4>
-              <p style="font-size: 0.95rem; opacity: 0.8; margin-bottom: 0.25rem;">Contributing to event planning and execution</p>
-              <p style="font-size: 0.9rem; opacity: 0.6;">2023 – Present</p>
-            </div>
-            <div style="margin-bottom: 3rem;">
-              <h4 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: #26f2d5;">E-Summit'23 — Participant</h4>
-              <p style="font-size: 0.95rem; opacity: 0.8; margin-bottom: 0.25rem;">Entrepreneurship summit</p>
-              <p style="font-size: 0.9rem; opacity: 0.6;">2023</p>
-            </div>
+  <!-- ═══ PROFESSIONAL EXPERIENCE ═══ -->
+  <section class="exp-section">
+    <div class="exp-section-inner">
+      <div class="exp-section-header exp-reveal">
+        <div class="exp-section-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        </div>
+        <h2 class="exp-section-title">Professional Experience</h2>
+        <div class="exp-section-line"></div>
+      </div>
 
-            <h3 style="margin-bottom: 2rem; font-size: 1.5rem; border-bottom: 2px solid rgba(255,204,42,0.3); padding-bottom: 1rem;">
-              Certifications
-            </h3>
-            <ul style="list-style: none; padding: 0;">
-              <li style="margin-bottom: 1.5rem; padding-left: 1.5rem; border-left: 3px solid #00ffaa;">
-                <strong style="color: #00ffaa;">Responsive Web Design Developer</strong><br>
-                <span style="font-size: 0.9rem; opacity: 0.7;">FreeCodeCamp</span>
-              </li>
-              <li style="margin-bottom: 1.5rem; padding-left: 1.5rem; border-left: 3px solid #ffcc2a;">
-                <strong style="color: #ffcc2a;">Basic C Programming</strong><br>
-                <span style="font-size: 0.9rem; opacity: 0.7;">Great Learning</span>
-              </li>
-              <li style="margin-bottom: 1.5rem; padding-left: 1.5rem; border-left: 3px solid #ff4b4b;">
-                <strong style="color: #ff4b4b;">Canva Social Media Posts</strong><br>
-                <span style="font-size: 0.9rem; opacity: 0.7;">Coursera</span>
-              </li>
-            </ul>
-
-            <h3 style="margin-top: 3rem; margin-bottom: 2rem; font-size: 1.5rem; border-bottom: 2px solid rgba(255,75,75,0.3); padding-bottom: 1rem;">
-              Achievements
-            </h3>
-            <div id="achievements-grid">
-
-              <!-- IIT Bombay NEC -->
-              <div class="ach-card" style="--ach-gradient: linear-gradient(135deg, #00ffaa, #00ccff); --ach-glow: rgba(0,255,170,0.15); --ach-accent: #00ffaa;">
-                <div class="ach-left">
-                  <div class="ach-badge">🏆 National Competition</div>
-                  <h4 class="ach-title">IIT Bombay New Energy Challenge</h4>
-                  <p class="ach-desc">Competed against teams from across India in IIT Bombay's flagship energy innovation hackathon — securing <strong>Top 5 nationally</strong>.</p>
-                </div>
-                <div class="ach-right">
-                  <div class="ach-icon">🏆</div>
-                  <div style="text-align:center;">
-                    <div class="ach-stat">AIR 4</div>
-                    <div class="ach-stat-label">All India Rank</div>
-                  </div>
-                  <div class="ach-year">2023</div>
-                </div>
-              </div>
-
-              <!-- RVCE Business Marathon -->
-              <div class="ach-card" style="--ach-gradient: linear-gradient(135deg, #ffcc2a, #ff4b4b); --ach-glow: rgba(255,204,42,0.15); --ach-accent: #ffcc2a;">
-                <div class="ach-left">
-                  <div class="ach-badge">🥇 Business & Innovation</div>
-                  <h4 class="ach-title">RVCE Business Marathon</h4>
-                  <p class="ach-desc">Won and placed Runner-up twice in RVCE's competitive business marathon — showcasing rapid ideation, pitching, and execution skills.</p>
-                </div>
-                <div class="ach-right">
-                  <div class="ach-icon">🥇</div>
-                  <div style="text-align:center;">
-                    <div class="ach-stat">×3</div>
-                    <div class="ach-stat-label">Podiums</div>
-                  </div>
-                  <div class="ach-year">2023</div>
-                </div>
-              </div>
-
-            </div>
-          </div>
+      <div class="exp-featured exp-reveal">
+        <div class="exp-featured-badge">
+          <span class="exp-featured-badge-dot"></span>
+          Current Role
+        </div>
+        <h3 class="exp-featured-role">Software Engineer</h3>
+        <p class="exp-featured-org">CodeFrontier Software Private Limited</p>
+        <p class="exp-featured-desc">Engineering full-stack products, data platforms, and AI-assisted workflows. Building scalable systems and contributing to end-to-end product development.</p>
+        <div class="exp-featured-tags exp-stagger">
+          <span class="exp-tag">Full-Stack</span>
+          <span class="exp-tag">Data Platforms</span>
+          <span class="exp-tag">AI Workflows</span>
+          <span class="exp-tag">Software Engineering</span>
         </div>
       </div>
-    </section>
+    </div>
   </section>
+
+  <div class="exp-divider"><div class="exp-divider-line"></div></div>
+
+  <!-- ═══ EDUCATION ═══ -->
+  <section class="exp-section">
+    <div class="exp-section-inner">
+      <div class="exp-section-header exp-reveal">
+        <div class="exp-section-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <h2 class="exp-section-title">Education</h2>
+        <div class="exp-section-line"></div>
+      </div>
+
+      <div class="exp-timeline">
+        <div class="exp-timeline-item exp-reveal">
+          <div class="exp-timeline-dot"></div>
+          <div class="exp-timeline-year">2025</div>
+          <h4 class="exp-timeline-role">Bachelor of Technology in Information Science & Engineering</h4>
+          <p class="exp-timeline-org">NITTE Meenakshi Institute of Technology</p>
+          <p class="exp-timeline-desc">CGPA: 8.49</p>
+        </div>
+        <div class="exp-timeline-item exp-reveal">
+          <div class="exp-timeline-dot"></div>
+          <div class="exp-timeline-year">2021</div>
+          <h4 class="exp-timeline-role">Higher Secondary Education</h4>
+          <p class="exp-timeline-org">Oxford Public School</p>
+          <p class="exp-timeline-desc">80.2%</p>
+        </div>
+        <div class="exp-timeline-item exp-reveal">
+          <div class="exp-timeline-dot"></div>
+          <div class="exp-timeline-year">2019</div>
+          <h4 class="exp-timeline-role">Secondary Education</h4>
+          <p class="exp-timeline-org">St. Joseph's School</p>
+          <p class="exp-timeline-desc">92%</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="exp-divider"><div class="exp-divider-line"></div></div>
+
+  <!-- ═══ LEADERSHIP ═══ -->
+  <section class="exp-section">
+    <div class="exp-section-inner">
+      <div class="exp-section-header exp-reveal">
+        <div class="exp-section-icon">
+          <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h2 class="exp-section-title">Leadership & Positions</h2>
+        <div class="exp-section-line"></div>
+      </div>
+
+      <div class="exp-timeline">
+        <div class="exp-timeline-item exp-reveal">
+          <div class="exp-timeline-dot"></div>
+          <div class="exp-timeline-year">June 2022 – Present</div>
+          <h4 class="exp-timeline-role">Head of Design</h4>
+          <p class="exp-timeline-org">Enigma</p>
+          <p class="exp-timeline-desc">Leading design initiatives and visual identity for the club's events and campaigns.</p>
+        </div>
+        <div class="exp-timeline-item exp-reveal">
+          <div class="exp-timeline-dot"></div>
+          <div class="exp-timeline-year">2023 – Present</div>
+          <h4 class="exp-timeline-role">Core Committee</h4>
+          <p class="exp-timeline-org">Anaadyanta</p>
+          <p class="exp-timeline-desc">Contributing to event planning and execution for the annual technical fest.</p>
+        </div>
+        <div class="exp-timeline-item exp-reveal">
+          <div class="exp-timeline-dot"></div>
+          <div class="exp-timeline-year">2023</div>
+          <h4 class="exp-timeline-role">Participant</h4>
+          <p class="exp-timeline-org">E-Summit'23</p>
+          <p class="exp-timeline-desc">Entrepreneurship summit — engaging with startup culture and business ideation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="exp-divider"><div class="exp-divider-line"></div></div>
+
+  <!-- ═══ CERTIFICATIONS ═══ -->
+  <section class="exp-section">
+    <div class="exp-section-inner">
+      <div class="exp-section-header exp-reveal">
+        <div class="exp-section-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+        </div>
+        <h2 class="exp-section-title">Certifications</h2>
+        <div class="exp-section-line"></div>
+      </div>
+
+      <div class="exp-certs-grid exp-stagger">
+        <div class="exp-cert-card">
+          <p class="exp-cert-name">Responsive Web Design Developer</p>
+          <p class="exp-cert-org">FreeCodeCamp</p>
+        </div>
+        <div class="exp-cert-card">
+          <p class="exp-cert-name">Basic C Programming</p>
+          <p class="exp-cert-org">Great Learning</p>
+        </div>
+        <div class="exp-cert-card">
+          <p class="exp-cert-name">Canva Social Media Posts</p>
+          <p class="exp-cert-org">Coursera</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="exp-divider"><div class="exp-divider-line"></div></div>
+
+  <!-- ═══ ACHIEVEMENTS ═══ -->
+  <section class="exp-section">
+    <div class="exp-section-inner">
+      <div class="exp-section-header exp-reveal">
+        <div class="exp-section-icon">
+          <svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5C7 4 6 9 6 9Z"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5C17 4 18 9 18 9Z"/><path d="M4 22h16"/><path d="M10 22V8a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v14"/></svg>
+        </div>
+        <h2 class="exp-section-title">Achievements</h2>
+        <div class="exp-section-line"></div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:1.25rem;">
+
+        <div class="exp-ach-card exp-reveal">
+          <div class="exp-ach-left">
+            <div class="exp-ach-badge">National Competition</div>
+            <h4 class="exp-ach-title">IIT Bombay New Energy Challenge</h4>
+            <p class="exp-ach-desc">Competed against teams from across India in IIT Bombay's flagship energy innovation hackathon — securing <strong style="color:var(--exp-white)">Top 5 nationally</strong>.</p>
+          </div>
+          <div class="exp-ach-right">
+            <div class="exp-ach-icon">🏆</div>
+            <div style="text-align:center;">
+              <div class="exp-ach-stat">AIR 4</div>
+              <div class="exp-ach-stat-label">All India Rank</div>
+            </div>
+            <div class="exp-ach-year">2023</div>
+          </div>
+        </div>
+
+        <div class="exp-ach-card exp-reveal">
+          <div class="exp-ach-left">
+            <div class="exp-ach-badge">Business & Innovation</div>
+            <h4 class="exp-ach-title">RVCE Business Marathon</h4>
+            <p class="exp-ach-desc">Won and placed Runner-up twice in RVCE's competitive business marathon — showcasing rapid ideation, pitching, and execution skills.</p>
+          </div>
+          <div class="exp-ach-right">
+            <div class="exp-ach-icon">🥇</div>
+            <div style="text-align:center;">
+              <div class="exp-ach-stat">×3</div>
+              <div class="exp-ach-stat-label">Podiums</div>
+            </div>
+            <div class="exp-ach-year">2023</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER (shared) ═══ -->
   <footer id="site-footer" class="layout-container" data-color="fg">
   <div id="site-footer-content">
     <div class="footer-row">
@@ -320,7 +886,62 @@
     </div>
   </div>
 </footer>
+
 </main>
   </div>
-<script src="assets/js/scripts.js"></script></body>
+<script src="assets/js/scripts.js"></script>
+<script>
+(function() {
+  /* ── Ensure #learn is visible (scripts.js adds .is-ready) ── */
+  const learnEl = document.getElementById('learn');
+  if (learnEl) learnEl.classList.add('is-ready');
+
+  /* ── IntersectionObserver scroll reveal ── */
+  const revealEls = document.querySelectorAll('.exp-reveal, .exp-reveal-left, .exp-reveal-right, .exp-stagger');
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => observer.observe(el));
+  } else {
+    /* Fallback: show everything immediately */
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  }
+
+  /* ── Smooth parallax for hero bg dots ── */
+  const dots = document.querySelectorAll('.exp-hero-bg-dot');
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        const scrollY = window.scrollY;
+        dots.forEach((dot, i) => {
+          const speed = 0.15 + (i * 0.08);
+          dot.style.transform = `translateY(${scrollY * speed}px)`;
+        });
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+
+  /* ── Timeline line grow on scroll ── */
+  const timelines = document.querySelectorAll('.exp-timeline::before');
+  /* CSS handles this via the gradient — the line is static and elegant */
+
+  /* ── Hero text reveal on load ── */
+  const heroInner = document.querySelector('.exp-hero-inner');
+  if (heroInner) {
+    setTimeout(() => heroInner.classList.add('is-visible'), 200);
+  }
+})();
+</script>
+</body>
 </html>
