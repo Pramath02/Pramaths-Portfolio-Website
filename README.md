@@ -49,28 +49,7 @@ Dev Server:  Python http.server / any static host
 
 ---
 
-## 📸 Screenshots
-
-### Homepage — Hero & Toolbox
-![Homepage Hero](https://raw.githubusercontent.com/Pramath02/Pramaths-Portfolio-Website/main/docs/screenshots/home-hero.png)
-
-### Homepage — Feature Sections (scroll reveal)
-![Feature Sections](https://raw.githubusercontent.com/Pramath02/Pramaths-Portfolio-Website/main/docs/screenshots/home-features.png)
-
-### Homepage — Achievements
-![Achievements](https://raw.githubusercontent.com/Pramath02/Pramaths-Portfolio-Website/main/docs/screenshots/home-achievements.png)
-
-### Projects Page — Interactive Cards
-![Projects Cards](https://raw.githubusercontent.com/Pramath02/Pramaths-Portfolio-Website/main/docs/screenshots/projects-cards.png)
-
-### Experience Page
-![Experience](https://raw.githubusercontent.com/Pramath02/Pramaths-Portfolio-Website/main/docs/screenshots/experience.png)
-
-> **Note:** Screenshots will be added to `docs/screenshots/` — see [Contributing Screenshots](#contributing-screenshots) below.
-
----
-
-## 🚀 Quick Start
+## 🚀 Quick Start (Local Development)
 
 ```bash
 # Clone
@@ -132,7 +111,7 @@ The core animation system (`scripts.js`) bundles **anime.js v4** and provides:
 
 ---
 
-## 🔧 Customization
+## 🔧 Customization Reference
 
 ### Colors (CSS Custom Properties)
 ```css
@@ -153,21 +132,11 @@ Edit `site/projects.html` → add `<article class="proj-card">` inside `#project
 
 ---
 
-## 📝 Contributing Screenshots
+## 📄 Personal Portfolio Notice
 
-1. Open the live site or local dev server
-2. Take screenshots at 1440×900 (desktop) and 375×812 (mobile)
-3. Save to `docs/screenshots/` with descriptive names:
-   - `home-hero.png`, `home-features.png`, `home-achievements.png`
-   - `projects-cards.png`, `projects-imusic.png`, `projects-portfolio.png`, `projects-depression.png`
-   - `skills.png`, `experience.png`
-4. Commit and push — README references these paths
+This repository contains the source code for **my personal portfolio website**. It is shared publicly for reference and transparency, but is **not intended for forking, cloning, or reuse** as a template. The design, content, and implementation are tailored to my personal brand and professional work.
 
----
-
-## 📄 License
-
-MIT License — feel free to fork and adapt for your own portfolio.
+If you're building your own portfolio, I'd be happy to share insights on the animation techniques, scroll-driven patterns, or CSS architecture used here — feel free to reach out.
 
 ---
 
