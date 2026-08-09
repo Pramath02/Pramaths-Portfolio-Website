@@ -738,5 +738,68 @@ model.fit(df['text'], df['label'])
 </main>
 <div id="engine"></div>
   </div>
-<script src="assets/js/scripts.js"></script></body>
+<script src="assets/js/scripts.js"></script>
+<script>
+  (function () {
+    // Achievements reveal — mirror the feature-section text effect on #sponsors.
+    // The featuresAnimation timeline only drives sections inside #features-gallery,
+    // so this self-contained observer replicates the same reveal for this section.
+    var $section = document.querySelector("#sponsors");
+    if (!$section) return;
+    // Desktop only, matching the .feature-links desktop base state.
+    if (!window.matchMedia("(min-width: 900px)").matches) return;
+    // Respect reduced motion: keep the content visible, skip the animation.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var $h2 = $section.querySelector("h2");
+    var $p = $section.querySelector("p");
+    var $ul = $section.querySelector(".feature-links");
+    if (!$h2 || !$p || !$ul) return;
+    var $lis = Array.prototype.slice.call($ul.querySelectorAll("li"));
+    var $icons = Array.prototype.slice.call($ul.querySelectorAll("li .icon"));
+    // Hidden base state — inline so the content stays visible if JS is disabled.
+    $h2.style.opacity = ".5";
+    $p.style.opacity = ".5";
+    $ul.style.opacity = "0";
+    $lis.forEach(function ($li) { $li.style.opacity = "0"; });
+    $icons.forEach(function ($icon) { $icon.style.transform = "translateX(-.25rem)"; });
+    var observer = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+      observer.disconnect();
+      // Reveal with the same easing/timing as the feature-section text effect.
+      $h2.style.transition = "opacity 250ms ease-out";
+      $p.style.transition = "opacity 250ms ease-out";
+      $h2.style.opacity = "1";
+      $p.style.opacity = "1";
+      $ul.style.transition = "opacity 350ms ease-in-out";
+      $ul.style.opacity = "1";
+      $lis.forEach(function ($li, i) {
+        $li.style.transition = "opacity 250ms ease-in-out " + (350 + i * 100) + "ms";
+        $li.style.opacity = "1";
+      });
+      $icons.forEach(function ($icon, i) {
+        $icon.style.transition = "transform 250ms ease-in-out " + (350 + i * 100) + "ms";
+        $icon.style.transform = "translateX(0)";
+      });
+      // Once the reveal has settled, drop the inline styles so link hovers work normally.
+      setTimeout(function () {
+        $h2.style.removeProperty("opacity");
+        $p.style.removeProperty("opacity");
+        $ul.style.removeProperty("opacity");
+        $h2.style.removeProperty("transition");
+        $p.style.removeProperty("transition");
+        $ul.style.removeProperty("transition");
+        $lis.forEach(function ($li) {
+          $li.style.removeProperty("opacity");
+          $li.style.removeProperty("transition");
+        });
+        $icons.forEach(function ($icon) {
+          $icon.style.removeProperty("transform");
+          $icon.style.removeProperty("transition");
+        });
+      }, 900);
+    }, { threshold: 0.3 });
+    observer.observe($section);
+  })();
+</script>
+</body>
 </html>
